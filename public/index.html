@@ -306,6 +306,7 @@ body.land-mode .top,body.land-mode .tools,body.land-mode .home,body.land-mode .s
 .ln b{font-size:20px;letter-spacing:-.02em}.ln .sp{flex:1}
 .lbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font:600 15px var(--font);color:var(--ink)}
 .lbtn:hover{border-color:var(--accent)}
+.lbtn[hidden]{display:none}
 .lbtn.p{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .lbtn.p:hover{filter:brightness(1.08)}
 .lhero{text-align:center;padding:34px 24px 6px}
@@ -426,6 +427,7 @@ body.land-mode .top,body.land-mode .tools,body.land-mode .home,body.land-mode .s
     <h1>Planifica tus proyectos con <em>claridad</em>, sin complicarte</h1>
     <p>Un planificador con diagrama de Gantt, calendario laboral y línea base. Simple como una hoja de cálculo.</p>
     <div class="lcta"><button class="lbtn p" id="lJoin2">Crear mi cuenta gratis</button><button class="lbtn" id="lSample">Probar con un ejemplo</button></div>
+    <div style="margin-top:12px"><button class="lbtn" id="lMine" hidden>Ir a mis proyectos</button></div>
     <button class="lblank" id="lBlank">o empieza un proyecto en blanco, sin cuenta</button>
   </div>
   <div class="lshot" aria-hidden="true"><div class="lg">
@@ -1255,7 +1257,7 @@ $('toastUndo').onclick=()=>{ undo(); $('toast').classList.remove('show'); };
 function replaceCurrent(data){ const d=normalize(data); S=d; applyCal(S.cal); sel=null; $('pname').value=S.name; }
 function openProject(id){
   const pr=DB.projects[id]; if(!pr) return;
-  DB.current=id; document.body.classList.remove('land-mode'); S=normalize(pr); applyCal(S.cal); undoSt=[]; redoSt=[]; sel=null; resetView(); $('fbar').hidden=true;
+  DB.current=id; window.landDone=true; document.body.classList.remove('land-mode'); S=normalize(pr); applyCal(S.cal); undoSt=[]; redoSt=[]; sel=null; resetView(); $('fbar').hidden=true;
   $('pname').value=S.name; document.body.classList.remove('home-mode'); buildRows();
   requestAnimationFrame(()=>{ const M=S._meta; sheet.scrollLeft=(M&&M.pstart!==Infinity)?Math.max(0,(dayOf(M.pstart)-minDay-2)*zoomW):0; });
 }
@@ -1511,7 +1513,7 @@ const TK='trazo.token', UK='trazo.user';
 DB.deleted=DB.deleted||{};
 let ACC=null; try{ ACC=JSON.parse(localStorage.getItem(UK)||'null'); }catch(e){}
 const getTok=()=>{ try{ return localStorage.getItem(TK)||''; }catch(e){ return ''; } };
-function setSession(tok,user){ setTimeout(()=>window.updateLanding&&updateLanding(),0); try{ if(tok){ localStorage.setItem(TK,tok); localStorage.setItem(UK,JSON.stringify(user)); } else { localStorage.removeItem(TK); localStorage.removeItem(UK); } }catch(e){} ACC=tok?user:null; paintAcct(); }
+function setSession(tok,user){ if(!tok) window.landDone=false; setTimeout(()=>window.updateLanding&&updateLanding(),0); try{ if(tok){ localStorage.setItem(TK,tok); localStorage.setItem(UK,JSON.stringify(user)); } else { localStorage.removeItem(TK); localStorage.removeItem(UK); } }catch(e){} ACC=tok?user:null; paintAcct(); }
 async function apiCall(path,opt){
   opt=opt||{}; const tok=getTok(); let res;
   try{ res=await fetch(API+'/api'+path,{method:opt.method||'GET',headers:Object.assign(opt.body!==undefined?{'Content-Type':'application/json'}:{},tok?{Authorization:'Bearer '+tok}:{}),body:opt.body!==undefined?JSON.stringify(opt.body):undefined}); }
@@ -1642,7 +1644,9 @@ if(getTok()) setTimeout(syncNow,600);
 
 
 /* ---------- Página de bienvenida ---------- */
-window.updateLanding=function(){ const show=!getTok()&&!DB.current&&!Object.keys(DB.projects).length; document.body.classList.toggle('land-mode',show); };
+window.landDone=false;
+window.updateLanding=function(){ const show=!getTok()&&!window.landDone&&!DB.current; document.body.classList.toggle('land-mode',show); const n=Object.keys(DB.projects).length; const m=$('lMine'); if(m){ m.hidden=!n; m.textContent='Ir a mis proyectos ('+n+')'; } };
+$('lMine').onclick=()=>{ window.landDone=true; goHome(); };
 $('lEnter').onclick=()=>openAcct('login');
 $('lJoin').onclick=$('lJoin2').onclick=()=>openAcct('register');
 $('lSample').onclick=()=>createProject(sample());
