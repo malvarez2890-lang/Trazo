@@ -298,6 +298,39 @@ body.home-mode #bAcct+#bTheme{margin-left:0}
 .acard{display:grid;gap:4px;padding:12px;border:1px solid var(--line);border-radius:10px;margin-top:10px}
 .acard b{font-size:15px}
 .btn.danger{color:var(--crit)}
+
+.land{display:none;flex:1;min-height:0;overflow:auto;background:var(--bg)}
+body.land-mode .land{display:block}
+body.land-mode .top,body.land-mode .tools,body.land-mode .home,body.land-mode .sheet,body.land-mode .emptystate,body.land-mode .fbar{display:none !important}
+.ln{max-width:1100px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;gap:10px}
+.ln b{font-size:20px;letter-spacing:-.02em}.ln .sp{flex:1}
+.lbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font:600 15px var(--font);color:var(--ink)}
+.lbtn:hover{border-color:var(--accent)}
+.lbtn.p{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.lbtn.p:hover{filter:brightness(1.08)}
+.lhero{text-align:center;padding:34px 24px 6px}
+.lhero h1{margin:0 auto;max-width:780px;font-size:clamp(34px,5.4vw,56px);letter-spacing:-.04em;line-height:1.05}
+.lhero h1 em{font-style:normal;color:var(--accent)}
+.lhero p{margin:16px auto 26px;max-width:580px;font-size:18px;color:var(--muted);line-height:1.5}
+.lcta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.lblank{display:inline-block;margin-top:14px;background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.lblank:hover{color:var(--accent-strong)}
+.lshot{max-width:920px;margin:34px auto 28px;padding:0 20px}
+.lg{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 20px 50px #0a3a3318;font-size:12px;text-align:left}
+.lg .lh{display:grid;grid-template-columns:140px repeat(5,1fr);color:var(--muted);font-size:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.lg .lr{display:grid;grid-template-columns:140px 1fr;align-items:center;height:28px}
+.lg .lr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}
+.lg .lt{position:relative;height:100%}
+.lg .lt i{position:absolute;top:7px;height:14px;border-radius:5px;background:var(--accent)}
+.lg .lt i.c{background:#e0644f}.lg .lt i.g{background:#7fa9a3}
+.lg .lt i.m{width:13px;height:13px;top:8px;transform:rotate(45deg);background:#f5b82e;border-radius:2px}
+.lfeat{max-width:1000px;margin:0 auto;padding:0 20px 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lfeat div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.lfeat .li{width:40px;height:40px;border-radius:11px;background:var(--accent-soft);display:grid;place-items:center;margin-bottom:10px;color:var(--accent-strong)}
+.lfeat .li svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lfeat b{display:block;font-size:16px;margin-bottom:4px}.lfeat p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.lfoot{text-align:center;color:var(--muted);font-size:12px;padding:12px 20px 34px}
+@media(max-width:760px){.lfeat{grid-template-columns:1fr}.lg .lh,.lg .lr{grid-template-columns:96px 1fr}}
 </style>
 </head>
 <body class="home-mode">
@@ -386,6 +419,35 @@ body.home-mode #bAcct+#bTheme{margin-left:0}
   <button id="fclear" style="visibility:hidden">Limpiar</button>
   <span id="fcount"></span>
 </div>
+
+<section class="land" id="landing" aria-label="Bienvenida">
+  <div class="ln"><span class="logo" role="img" aria-label="Trazo"></span><b>Trazo</b><span class="sp"></span><button class="lbtn" id="lEnter">Entrar</button><button class="lbtn p" id="lJoin">Crear cuenta</button></div>
+  <div class="lhero">
+    <h1>Planifica tus proyectos con <em>claridad</em>, sin complicarte</h1>
+    <p>Un planificador con diagrama de Gantt, calendario laboral y línea base. Simple como una hoja de cálculo.</p>
+    <div class="lcta"><button class="lbtn p" id="lJoin2">Crear mi cuenta gratis</button><button class="lbtn" id="lSample">Probar con un ejemplo</button></div>
+    <button class="lblank" id="lBlank">o empieza un proyecto en blanco, sin cuenta</button>
+  </div>
+  <div class="lshot" aria-hidden="true"><div class="lg">
+    <div class="lh"><span></span><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span></div>
+    <div class="lr"><span><b>Diseño</b></span><div class="lt"><i class="g" style="left:0;width:38%"></i></div></div>
+    <div class="lr"><span>&nbsp;&nbsp;Planos</span><div class="lt"><i class="c" style="left:2%;width:16%"></i></div></div>
+    <div class="lr"><span>&nbsp;&nbsp;Aprobación</span><div class="lt"><i class="c" style="left:18%;width:12%"></i></div></div>
+    <div class="lr"><span>Hito: Permisos</span><div class="lt"><i class="m" style="left:31%"></i></div></div>
+    <div class="lr"><span><b>Obra gruesa</b></span><div class="lt"><i class="g" style="left:32%;width:42%"></i></div></div>
+    <div class="lr"><span>&nbsp;&nbsp;Fundaciones</span><div class="lt"><i class="c" style="left:32%;width:14%"></i></div></div>
+    <div class="lr"><span>&nbsp;&nbsp;Estructura</span><div class="lt"><i class="c" style="left:46%;width:28%"></i></div></div>
+    <div class="lr"><span>&nbsp;&nbsp;Instalaciones</span><div class="lt"><i style="left:52%;width:22%"></i></div></div>
+    <div class="lr"><span>Terminaciones</span><div class="lt"><i style="left:75%;width:20%"></i></div></div>
+    <div class="lr"><span>Entrega</span><div class="lt"><i class="m" style="left:96%"></i></div></div>
+  </div></div>
+  <div class="lfeat">
+    <div><span class="li"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><b>Gantt claro y rápido</b><p>Une tareas con dependencias, mira la ruta crítica y compara con tu plan original.</p></div>
+    <div><span class="li"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1.2A4.5 4.5 0 0117 18z"/></svg></span><b>Tus proyectos en la nube</b><p>Entra desde cualquier equipo con tu cuenta y retoma donde lo dejaste.</p></div>
+    <div><span class="li"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6M20 4v16"/></svg></span><b>Compatible con MS Project</b><p>Importa y exporta XML, CSV y JSON. Imprime tu cronograma a PDF.</p></div>
+  </div>
+  <p class="lfoot">Trazo · Planificador de proyectos</p>
+</section>
 
 <section class="home" id="home" aria-label="Inicio">
   <div class="home-in">
@@ -1193,7 +1255,7 @@ $('toastUndo').onclick=()=>{ undo(); $('toast').classList.remove('show'); };
 function replaceCurrent(data){ const d=normalize(data); S=d; applyCal(S.cal); sel=null; $('pname').value=S.name; }
 function openProject(id){
   const pr=DB.projects[id]; if(!pr) return;
-  DB.current=id; S=normalize(pr); applyCal(S.cal); undoSt=[]; redoSt=[]; sel=null; resetView(); $('fbar').hidden=true;
+  DB.current=id; document.body.classList.remove('land-mode'); S=normalize(pr); applyCal(S.cal); undoSt=[]; redoSt=[]; sel=null; resetView(); $('fbar').hidden=true;
   $('pname').value=S.name; document.body.classList.remove('home-mode'); buildRows();
   requestAnimationFrame(()=>{ const M=S._meta; sheet.scrollLeft=(M&&M.pstart!==Infinity)?Math.max(0,(dayOf(M.pstart)-minDay-2)*zoomW):0; });
 }
@@ -1211,7 +1273,7 @@ function summarize(pr){
   const out={n:S.tasks.length,pct:w?Math.round(pw/w):0,a:has?fmt(dayOf(M.pstart)):'',b:has?fmt(dayOf(Math.max(M.pend-1,M.pstart))):''};
   S=keep; CAL=keepCal; return out;
 }
-function renderHome(){
+function renderHome(){ if(window.updateLanding) updateLanding();
   const list=Object.values(DB.projects).sort((a,b)=>b.updated-a.updated);
   $('hBackup').style.display=list.length?'':'none';
   if(!list.length){ $('cards').innerHTML='<div class="nocards" style="grid-column:1/-1">Aún no tienes proyectos. Crea el primero con <b>Proyecto nuevo</b> o explora el ejemplo.</div>'; return; }
@@ -1449,7 +1511,7 @@ const TK='trazo.token', UK='trazo.user';
 DB.deleted=DB.deleted||{};
 let ACC=null; try{ ACC=JSON.parse(localStorage.getItem(UK)||'null'); }catch(e){}
 const getTok=()=>{ try{ return localStorage.getItem(TK)||''; }catch(e){ return ''; } };
-function setSession(tok,user){ try{ if(tok){ localStorage.setItem(TK,tok); localStorage.setItem(UK,JSON.stringify(user)); } else { localStorage.removeItem(TK); localStorage.removeItem(UK); } }catch(e){} ACC=tok?user:null; paintAcct(); }
+function setSession(tok,user){ setTimeout(()=>window.updateLanding&&updateLanding(),0); try{ if(tok){ localStorage.setItem(TK,tok); localStorage.setItem(UK,JSON.stringify(user)); } else { localStorage.removeItem(TK); localStorage.removeItem(UK); } }catch(e){} ACC=tok?user:null; paintAcct(); }
 async function apiCall(path,opt){
   opt=opt||{}; const tok=getTok(); let res;
   try{ res=await fetch(API+'/api'+path,{method:opt.method||'GET',headers:Object.assign(opt.body!==undefined?{'Content-Type':'application/json'}:{},tok?{Authorization:'Bearer '+tok}:{}),body:opt.body!==undefined?JSON.stringify(opt.body):undefined}); }
@@ -1578,6 +1640,14 @@ $('acctNoteBtn').onclick=()=>openAcct('register');
 paintAcct();
 if(getTok()) setTimeout(syncNow,600);
 
+
+/* ---------- Página de bienvenida ---------- */
+window.updateLanding=function(){ const show=!getTok()&&!DB.current&&!Object.keys(DB.projects).length; document.body.classList.toggle('land-mode',show); };
+$('lEnter').onclick=()=>openAcct('login');
+$('lJoin').onclick=$('lJoin2').onclick=()=>openAcct('register');
+$('lSample').onclick=()=>createProject(sample());
+$('lBlank').onclick=()=>createProject({name:'Proyecto sin título',tasks:[]},true);
+updateLanding();
 
 document.body.classList.add('home-mode'); renderHome();
 window.__trazo={S:()=>S,R:()=>R,V,prepPrint};
