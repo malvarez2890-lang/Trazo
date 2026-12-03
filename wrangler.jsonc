@@ -4,7 +4,7 @@
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   "d1_databases": [
-    { "binding": "DB", "database_name": "trazo-db", "database_id": "PON_AQUI_EL_ID_DE_LA_BASE_D1" }
+    { "binding": "DB", "database_name": "trazo-db", "database_id": "9f0dfd89-a7cc-4b2b-ad56-1f323f7a08fc" }
   ],
   "keep_vars": true
 }
