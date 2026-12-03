@@ -428,7 +428,6 @@ body.land-mode .top,body.land-mode .tools,body.land-mode .home,body.land-mode .s
     <p>Un planificador con diagrama de Gantt, calendario laboral y línea base. Simple como una hoja de cálculo.</p>
     <div class="lcta"><button class="lbtn p" id="lJoin2">Crear mi cuenta gratis</button><button class="lbtn" id="lSample">Probar con un ejemplo</button></div>
     <div style="margin-top:12px"><button class="lbtn" id="lMine" hidden>Ir a mis proyectos</button></div>
-    <button class="lblank" id="lBlank">o empieza un proyecto en blanco, sin cuenta</button>
   </div>
   <div class="lshot" aria-hidden="true"><div class="lg">
     <div class="lh"><span></span><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span></div>
@@ -1645,12 +1644,17 @@ if(getTok()) setTimeout(syncNow,600);
 
 /* ---------- Página de bienvenida ---------- */
 window.landDone=false;
-window.updateLanding=function(){ const show=!getTok()&&!window.landDone&&!DB.current; document.body.classList.toggle('land-mode',show); const n=Object.keys(DB.projects).length; const m=$('lMine'); if(m){ m.hidden=!n; m.textContent='Ir a mis proyectos ('+n+')'; } };
-$('lMine').onclick=()=>{ window.landDone=true; goHome(); };
-$('lEnter').onclick=()=>openAcct('login');
-$('lJoin').onclick=$('lJoin2').onclick=()=>openAcct('register');
+const toProjects=()=>{ window.landDone=true; goHome(); };
+window.updateLanding=function(){
+  document.body.classList.toggle('land-mode',!window.landDone&&!DB.current);
+  const n=Object.keys(DB.projects).length, m=$('lMine'); if(!m) return;
+  if(ACC){ m.hidden=true; $('lEnter').textContent=ACC.name||ACC.email; $('lJoin').textContent='Ir a mis proyectos'; $('lJoin2').textContent='Ir a mis proyectos'; $('lSample').textContent='Ver un ejemplo'; }
+  else { m.hidden=!n; m.textContent='Ir a mis proyectos ('+n+')'; $('lEnter').textContent='Entrar'; $('lJoin').textContent='Crear cuenta'; $('lJoin2').textContent='Crear mi cuenta gratis'; $('lSample').textContent='Probar con un ejemplo'; }
+};
+$('lMine').onclick=toProjects;
+$('lEnter').onclick=()=>ACC?openAcct():openAcct('login');
+$('lJoin').onclick=$('lJoin2').onclick=()=>ACC?toProjects():openAcct('register');
 $('lSample').onclick=()=>createProject(sample());
-$('lBlank').onclick=()=>createProject({name:'Proyecto sin título',tasks:[]},true);
 updateLanding();
 
 document.body.classList.add('home-mode'); renderHome();
