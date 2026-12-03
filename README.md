@@ -37,3 +37,19 @@ Los proyectos se guardan automáticamente en el navegador (`localStorage`). Camb
 ## Limitaciones
 
 Sin nivelación de recursos, costos ni tareas periódicas. Un solo calendario por proyecto. La compatibilidad del XML con MS Project no está verificada en el programa original. Imprimir solo funciona en la versión descargada (no dentro del visor de Claude).
+
+## Cuentas y proyectos en la nube
+
+Trazo funciona sin cuenta (los proyectos quedan en el navegador). Con una cuenta, los proyectos se sincronizan con la nube y se abren desde cualquier equipo.
+
+- `worker/index.js`: servidor en Cloudflare Workers con base D1 (registro, entrada, sesiones y sincronización). Las contraseñas se guardan con PBKDF2-SHA256 y las sesiones como hash del token (60 días).
+- `public/index.html`: la app que sirve el Worker (copia de `index.html`).
+- `wrangler.jsonc`: configuración del Worker. Hay que poner el `database_id` de la base D1.
+
+### Puesta en marcha (una sola vez)
+
+1. En Cloudflare: **Storage & Databases → D1 → Create database**, con el nombre `trazo-db`. Copia su ID en `database_id` de `wrangler.jsonc`.
+2. **Workers & Pages → Create → Import a repository** y elige este repositorio. Deploy command: `npx wrangler deploy`.
+3. En el Worker `trazo`: **Settings → Domains & Routes → Add → Custom domain** y escribe `trazo.elbunkerservers.com`. Antes hay que borrar el registro CNAME actual de ese subdominio en el DNS, porque lo reemplaza el Worker.
+
+Las tablas se crean solas la primera vez que alguien se registra. Cada cambio en `main` se vuelve a desplegar automáticamente.

@@ -274,6 +274,29 @@ dialog.wide{width:min(640px,94vw)}
 }
 @media (max-width:760px){:root{--left:640px}.stats{margin-left:0}.empty-card .steps{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:no-preference){.btn{transition:background .12s}}
+
+body.home-mode #bAcct{margin-left:auto}
+body.home-mode #bAcct+#bTheme{margin-left:0}
+#bAcct svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+#bAcct{max-width:210px}
+#bAcct span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bAcct .dot{display:block;width:8px;height:8px;min-width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+#bAcct .dot.ok{background:#1a9d5a}#bAcct .dot.busy{background:var(--accent)}#bAcct .dot.err{background:var(--crit)}
+.acctnote{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--accent-soft);color:var(--accent-strong);font-size:13px}
+.acctnote[hidden]{display:none}
+.acctnote b{font-weight:700}
+.af{display:grid;gap:10px;margin-top:10px}
+.af label{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.af input{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px}
+.af input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.atabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:10px 0 0}
+.atabs button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.atabs button.on{color:var(--accent-strong);border-color:var(--accent)}
+.aerr{color:var(--crit);font-size:13px;min-height:1.2em}
+.ainfo{color:var(--muted);font-size:12px;line-height:1.5}
+.acard{display:grid;gap:4px;padding:12px;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+.acard b{font-size:15px}
+.btn.danger{color:var(--crit)}
 </style>
 </head>
 <body class="home-mode">
@@ -282,6 +305,7 @@ dialog.wide{width:min(640px,94vw)}
   <button class="brand" id="bBrand" title="Ir al inicio" aria-label="Trazo, ir al inicio"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><rect x="6" y="7.5" width="11" height="4.2" rx="2.1" fill="#fff"/><rect x="11" y="13.9" width="13" height="4.2" rx="2.1" fill="#fff" opacity=".88"/><rect x="7" y="20.3" width="9" height="4.2" rx="2.1" fill="#fff" opacity=".72"/><path d="M24.5 19.7l3.4 3.4-3.4 3.4-3.4-3.4z" fill="#ffc53d"/></svg><div><b>Trazo</b><small>Planificador de proyectos</small></div></button>
   <input id="pname" class="pname" aria-label="Nombre del proyecto" value="">
   <div class="stats" id="stats"></div>
+  <button class="btn solo" id="bAcct" title="Tu cuenta"></button>
   <button class="btn solo" id="bTheme" aria-label="Cambiar entre tema claro y oscuro"></button>
 </header>
 
@@ -370,6 +394,7 @@ dialog.wide{width:min(640px,94vw)}
       <button class="tile" id="hOpen"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 012-2h4l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2z"/></svg></div><div><b>Abrir un archivo</b><span>Excel (.csv), MS Project (.xml) o Trazo (.json)</span></div></button>
       <button class="tile" id="hSample"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div><div><b>Ver un ejemplo</b><span>Un proyecto de muestra para explorar</span></div></button>
     </div>
+    <div class="acctnote" id="acctNote" hidden><span><b>Guarda tus proyectos en la nube.</b> Crea una cuenta y ábrelos desde cualquier equipo.</span><button class="btn primary" id="acctNoteBtn">Entrar o crear cuenta</button></div>
     <div class="sec"><h3>Tus proyectos</h3><button class="btn solo" id="hBackup" title="Descarga todos tus proyectos en un solo archivo">Respaldar todos (.json)</button></div>
     <div class="cards" id="cards"></div>
     <div class="fmts">
@@ -445,6 +470,11 @@ dialog.wide{width:min(640px,94vw)}
   <div class="hollist" id="holList"></div>
   <div class="row"><button class="btn primary" id="calClose">Listo</button></div>
 </dialog>
+<dialog id="acctdlg">
+  <h2 id="acTitle">Tu cuenta</h2>
+  <div id="acBody"></div>
+</dialog>
+
 <dialog id="help">
   <h2>Cómo usar Trazo</h2>
   <p>Un cronograma de tareas con diagrama de Gantt, hecho para planificar sin complicarse.</p>
@@ -587,7 +617,8 @@ function loadDB(){
   return {projects:{},current:null};
 }
 let saveT=null;
-function persistNow(){ try{ localStorage.setItem(KEY,JSON.stringify(DB)); }catch(e){} }
+function saveLocal(){ try{ localStorage.setItem(KEY,JSON.stringify(DB)); }catch(e){} }
+function persistNow(){ saveLocal(); if(window.schedSync) schedSync(); }
 function syncCurrent(){ const pr=DB.current&&DB.projects[DB.current]; if(pr){ pr.name=S.name; pr.tasks=S.tasks; pr.cal=S.cal; pr.baseAt=S.baseAt; pr.updated=Date.now(); } }
 function save(){ clearTimeout(saveT); saveT=setTimeout(()=>{ syncCurrent(); persistNow(); },250); }
 
@@ -1199,7 +1230,7 @@ $('cards').addEventListener('click',e=>{
   if(b.dataset.act==='dup'){ const pr=DB.projects[id], nid=uid(); DB.projects[nid]=Object.assign(JSON.parse(JSON.stringify(pr)),{id:nid,name:pr.name+' (copia)',updated:Date.now()}); persistNow(); renderHome(); toast('Proyecto duplicado',false); }
   else if(b.dataset.act==='del'){
     if(!b.classList.contains('armed')){ b.classList.add('armed'); b.textContent='¿Seguro? Pulsa otra vez'; setTimeout(()=>{ if(b.isConnected){ b.classList.remove('armed'); b.textContent='Eliminar'; } },3500); }
-    else { delete DB.projects[id]; persistNow(); renderHome(); toast('Proyecto eliminado',false); }
+    else { delete DB.projects[id]; (DB.deleted=DB.deleted||{})[id]=Date.now(); persistNow(); renderHome(); toast('Proyecto eliminado',false); }
   }
 });
 $('cards').addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.classList.contains('card')) openProject(e.target.dataset.id); });
@@ -1410,6 +1441,143 @@ paintTheme();
 
 /* ---------- Inicio ---------- */
 DB=loadDB(); S=normalize({name:'',tasks:[]}); applyCal(S.cal);
+/* ---------- Cuentas y sincronización ---------- */
+const API_MAIN='https://trazo.elbunkerservers.com';
+const API=/github\.io$/.test(location.hostname)?API_MAIN:'';
+const TK='trazo.token', UK='trazo.user';
+DB.deleted=DB.deleted||{};
+let ACC=null; try{ ACC=JSON.parse(localStorage.getItem(UK)||'null'); }catch(e){}
+const getTok=()=>{ try{ return localStorage.getItem(TK)||''; }catch(e){ return ''; } };
+function setSession(tok,user){ try{ if(tok){ localStorage.setItem(TK,tok); localStorage.setItem(UK,JSON.stringify(user)); } else { localStorage.removeItem(TK); localStorage.removeItem(UK); } }catch(e){} ACC=tok?user:null; paintAcct(); }
+async function apiCall(path,opt){
+  opt=opt||{}; const tok=getTok(); let res;
+  try{ res=await fetch(API+'/api'+path,{method:opt.method||'GET',headers:Object.assign(opt.body!==undefined?{'Content-Type':'application/json'}:{},tok?{Authorization:'Bearer '+tok}:{}),body:opt.body!==undefined?JSON.stringify(opt.body):undefined}); }
+  catch(e){ throw Object.assign(new Error('No hay conexión con el servidor de cuentas.'),{status:0}); }
+  let data={}; try{ data=await res.json(); }catch(e){}
+  if(!res.ok){
+    if(res.status===401&&tok&&!/^\/(login|register)$/.test(path)){ setSession('',null); toast('Tu sesión expiró. Entra de nuevo para sincronizar.',false); }
+    throw Object.assign(new Error(data.error||(res.status===404?'Las cuentas aún no están activas en este sitio.':'Algo falló en el servidor.')),{status:res.status});
+  }
+  return data;
+}
+let syncing=false, syncAgain=false, syncT=null, syncSt='', syncAt=0, needFull=false;
+window.schedSync=function(){ if(!getTok()) return; clearTimeout(syncT); syncT=setTimeout(syncNow,2500); };
+function setSyncSt(s){ syncSt=s; paintAcct(); }
+async function syncNow(){
+  if(!getTok()) return;
+  if(syncing){ syncAgain=true; return; }
+  syncing=true; setSyncSt('busy');
+  try{
+    for(let round=0;round<20;round++){
+      const sent=[], push=[];
+      Object.values(DB.projects).forEach(pr=>{ if(!pr.synced||pr.updated>pr.synced){ sent.push([pr.id,pr.updated]); push.push({id:pr.id,name:pr.name,updated:pr.updated,data:{name:pr.name,tasks:pr.tasks,cal:pr.cal,baseAt:pr.baseAt}}); } });
+      const dels=Object.entries(DB.deleted).slice(0,100);
+      dels.forEach(([id,ts])=>push.push({id,name:'',updated:ts,deleted:true}));
+      const batch=push.slice(0,100);
+      let since=needFull?0:(DB.since||0); needFull=false;
+      let r=await apiCall('/sync',{method:'POST',body:{since,projects:batch}});
+      const inBatch=new Set(batch.map(x=>x.id));
+      sent.forEach(([id,u])=>{ if(inBatch.has(id)&&DB.projects[id]) DB.projects[id].synced=Math.max(DB.projects[id].synced||0,u); });
+      dels.forEach(([id])=>{ if(inBatch.has(id)) delete DB.deleted[id]; });
+      (r.rejected||[]).forEach(x=>toast('No se pudo subir un proyecto: '+x.reason,false));
+      for(;;){
+        r.projects.forEach(p=>{
+          const loc=DB.projects[p.id];
+          if(p.deleted){ if(loc&&loc.updated<=p.updated){ if(p.id===DB.current) needFull=true; else delete DB.projects[p.id]; } return; }
+          if(loc&&loc.updated>=p.updated) return;
+          if(p.id===DB.current){ needFull=true; return; }
+          const d=p.data||{}; DB.projects[p.id]={id:p.id,name:p.name,tasks:d.tasks||[],cal:d.cal,baseAt:d.baseAt||'',updated:p.updated,synced:p.updated};
+          delete DB.deleted[p.id];
+        });
+        DB.since=r.now;
+        if(!r.more) break;
+        r=await apiCall('/sync',{method:'POST',body:{since:DB.since,projects:[]}});
+      }
+      saveLocal();
+      if(document.body.classList.contains('home-mode')) renderHome();
+      const more=Object.values(DB.projects).some(pr=>!pr.synced||pr.updated>pr.synced)||Object.keys(DB.deleted).length;
+      if(!more) break;
+    }
+    syncAt=Date.now(); setSyncSt('ok');
+  }catch(e){ setSyncSt(e.status===0?'off':'err'); }
+  syncing=false;
+  if(syncAgain){ syncAgain=false; schedSync(); }
+}
+window.addEventListener('online',()=>syncNow());
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&getTok()&&Date.now()-syncAt>30000) syncNow(); });
+
+function paintAcct(){
+  const b=$('bAcct'); if(!b) return;
+  const US='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
+  if(ACC){ const nm=ACC.name||ACC.email; b.innerHTML='<i class="dot '+(syncSt==='ok'?'ok':syncSt==='busy'?'busy':syncSt?'err':'')+'"></i><span>'+esc(nm)+'</span>'; b.title='Tu cuenta · '+({ok:'sincronizado',busy:'sincronizando…',off:'sin conexión',err:'error al sincronizar'}[syncSt]||'cuenta'); }
+  else { b.innerHTML=US+'<span>Entrar</span>'; b.title='Entrar o crear una cuenta para guardar tus proyectos en la nube'; }
+  const n=$('acctNote'); if(n) n.hidden=!!ACC;
+  if($('acctdlg').open) renderAcct();
+}
+let acMode='login', acErr='', acBusy=false, acEm='', acNm='';
+function renderAcct(){
+  const B=$('acBody'), T=$('acTitle');
+  if(ACC){
+    T.textContent='Tu cuenta';
+    const st={ok:'Sincronizado'+(syncAt?' · '+new Date(syncAt).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):''),busy:'Sincronizando…',off:'Sin conexión: se sincronizará al volver internet',err:'No se pudo sincronizar',"":'Pendiente de sincronizar'}[syncSt];
+    B.innerHTML=`<div class="acard"><b>${esc(ACC.name||'Sin nombre')}</b><span class="ainfo">${esc(ACC.email)}</span><span class="ainfo">${esc(st)}</span></div>
+      <div class="af"><label>Nombre<input id="acName" value="${esc(ACC.name||'')}" maxlength="80" autocomplete="name"></label></div>
+      <div class="aerr" id="acErr">${esc(acErr)}</div>
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap">
+        <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="acSync">Sincronizar ahora</button><button class="btn" id="acPass">Cambiar contraseña</button></span>
+        <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="acOut">Cerrar sesión</button><button class="btn primary" id="acSave">Guardar</button></span>
+      </div>
+      <p class="ainfo" style="margin:10px 0 0">Tus proyectos se guardan en este navegador y en tu cuenta. <button class="btn solo danger" id="acDel" style="padding:2px 6px">Eliminar mi cuenta</button></p>`;
+    $('acSync').onclick=()=>{ syncNow(); };
+    $('acSave').onclick=async()=>{ try{ const r=await apiCall('/me',{method:'PUT',body:{name:$('acName').value}}); setSession(getTok(),r.user); acErr=''; $('acctdlg').close(); }catch(e){ acErr=e.message; renderAcct(); } };
+    $('acOut').onclick=async()=>{
+      await syncNow();
+      const pend=Object.values(DB.projects).some(pr=>!pr.synced||pr.updated>pr.synced)||Object.keys(DB.deleted).length;
+      if(pend&&!confirm('Hay cambios que todavía no se subieron a tu cuenta y se perderían al cerrar sesión. ¿Cerrar sesión igualmente?')) return;
+      try{ await apiCall('/logout',{method:'POST'}); }catch(e){}
+      setSession('',null); DB={projects:{},current:null,deleted:{},since:0}; saveLocal(); syncSt='';
+      $('acctdlg').close(); goHome(); toast('Sesión cerrada. Tus proyectos siguen en tu cuenta.',false);
+    };
+    $('acPass').onclick=()=>{ const cur=prompt('Contraseña actual:'); if(cur===null) return; const nw=prompt('Contraseña nueva (mínimo 8 caracteres):'); if(nw===null) return;
+      apiCall('/me',{method:'PUT',body:{current:cur,password:nw}}).then(()=>{ acErr=''; toast('Contraseña cambiada',false); }).catch(e=>{ acErr=e.message; renderAcct(); }); };
+    $('acDel').onclick=async()=>{
+      if(!confirm('Esto borra tu cuenta y todos los proyectos guardados en la nube. No se puede deshacer. ¿Continuar?')) return;
+      try{ await apiCall('/me',{method:'DELETE'}); setSession('',null); DB.since=0; DB.deleted={}; Object.values(DB.projects).forEach(p=>delete p.synced); saveLocal(); $('acctdlg').close(); toast('Cuenta eliminada. Los proyectos de este navegador siguen aquí.',false); }catch(e){ acErr=e.message; renderAcct(); }
+    };
+    return;
+  }
+  const reg=acMode==='register';
+  T.textContent=reg?'Crear cuenta':'Entrar';
+  B.innerHTML=`<div class="atabs"><button class="${reg?'':'on'}" data-m="login">Entrar</button><button class="${reg?'on':''}" data-m="register">Crear cuenta</button></div>
+    <form class="af" id="acForm">
+      ${reg?'<label>Nombre (opcional)<input id="acN" maxlength="80" autocomplete="name" value="${esc(acNm)}"></label>':''}
+      <label>Correo<input id="acE" type="email" required autocomplete="email" value="${esc(acEm)}"></label>
+      <label>Contraseña${reg?' (mínimo 8 caracteres)':''}<input id="acP" type="password" required minlength="${reg?8:1}" autocomplete="${reg?'new-password':'current-password'}"></label>
+      <div class="aerr" id="acErr">${esc(acErr)}</div>
+      <p class="ainfo" style="margin:0">${reg?'Guardamos tu correo, tu contraseña cifrada y tus proyectos para que puedas abrirlos desde cualquier equipo. ':''}Los proyectos de este navegador se subirán a tu cuenta.</p>
+      <div class="row" style="margin-top:0"><button type="button" class="btn" id="acCancel">Cancelar</button><button class="btn primary" id="acGo">${reg?'Crear cuenta':'Entrar'}</button></div>
+    </form>`;
+  B.querySelectorAll('.atabs button').forEach(x=>x.onclick=()=>{ acMode=x.dataset.m; acErr=''; renderAcct(); });
+  $('acCancel').onclick=()=>$('acctdlg').close();
+  $('acForm').onsubmit=async e=>{
+    e.preventDefault(); if(acBusy) return; acEm=$('acE').value; acNm=$('acN')?$('acN').value:''; acBusy=true; $('acGo').disabled=true; acErr=''; $('acErr').textContent='';
+    try{
+      const body=reg?{email:$('acE').value,password:$('acP').value,name:$('acN').value}:{email:$('acE').value,password:$('acP').value};
+      const r=await apiCall(reg?'/register':'/login',{method:'POST',body});
+      DB.since=0; DB.deleted=DB.deleted||{}; Object.values(DB.projects).forEach(p=>delete p.synced);
+      setSession(r.token,r.user); $('acctdlg').close(); toast(reg?'Cuenta creada. Subiendo tus proyectos…':'Hola'+(r.user.name?', '+r.user.name:'')+'. Sincronizando…',false); syncNow();
+    }catch(ex){ acErr=ex.message; acBusy=false; renderAcct(); return; }
+    acBusy=false;
+  };
+  setTimeout(()=>{ const f=acEm?$('acP'):$('acE'); if(f) f.focus(); },30);
+}
+function openAcct(m){ if(m) acMode=m; acErr=''; renderAcct(); $('acctdlg').showModal(); }
+$('bAcct').onclick=()=>openAcct();
+$('acctNoteBtn').onclick=()=>openAcct('register');
+paintAcct();
+if(getTok()) setTimeout(syncNow,600);
+
+
 document.body.classList.add('home-mode'); renderHome();
 window.__trazo={S:()=>S,R:()=>R,V,prepPrint};
 })();
