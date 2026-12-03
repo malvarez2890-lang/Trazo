@@ -1551,7 +1551,7 @@ function renderAcct(){
   T.textContent=reg?'Crear cuenta':'Entrar';
   B.innerHTML=`<div class="atabs"><button class="${reg?'':'on'}" data-m="login">Entrar</button><button class="${reg?'on':''}" data-m="register">Crear cuenta</button></div>
     <form class="af" id="acForm">
-      ${reg?'<label>Nombre (opcional)<input id="acN" maxlength="80" autocomplete="name" value="${esc(acNm)}"></label>':''}
+      ${reg?'<label>Nombre (opcional)<input id="acN" maxlength="80" autocomplete="name" value="'+esc(acNm)+'"></label>':''}
       <label>Correo<input id="acE" type="email" required autocomplete="email" value="${esc(acEm)}"></label>
       <label>Contraseña${reg?' (mínimo 8 caracteres)':''}<input id="acP" type="password" required minlength="${reg?8:1}" autocomplete="${reg?'new-password':'current-password'}"></label>
       <div class="aerr" id="acErr">${esc(acErr)}</div>
