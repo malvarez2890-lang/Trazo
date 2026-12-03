@@ -8,22 +8,24 @@ Descarga `index.html` y ábrelo con doble clic en tu navegador (Chrome, Edge o F
 
 ## Qué hace
 
-- Tabla de tareas con diagrama de Gantt sincronizado.
-- Duración en días laborables (lunes a viernes), fechas calculadas automáticamente.
-- Dependencias entre tareas (fin a inicio, con espera opcional), por ejemplo `3, 5+2`.
-- Subtareas y grupos con fechas y avance automáticos, e hitos.
-- Ruta crítica y holgura de cada tarea.
-- Arrastrar barras para mover tareas o cambiar su duración.
-- Varios proyectos, con pantalla de inicio.
-- Tema claro y oscuro (claro por defecto).
-- Deshacer y rehacer.
+- Tabla de tareas con diagrama de Gantt sincronizado, arrastrar barras para mover o cambiar duración.
+- **Calendario laboral:** elige los días que se trabaja y agrega feriados o vacaciones; las fechas se recalculan.
+- **Dependencias** entre tareas: fin a inicio, inicio a inicio (`CC`), fin a fin (`FF`) e inicio a fin (`CF`), con espera opcional. Ejemplo: `3, 5CC+2`.
+- **Restricciones:** "no empezar antes de" o "debe empezar ese día", y **fecha límite** con marca en el Gantt.
+- **Línea base:** guarda el plan de hoy, ve una barra de referencia y la columna **Desvío**.
+- Subtareas y grupos con fechas y avance automáticos, hitos, ruta crítica y holgura.
+- **Filtros, orden y agrupación** por estado, responsable o prioridad; búsqueda de texto.
+- **Columnas a tu medida:** prioridad, holgura, fecha límite, notas, desvío y más.
+- **Detalles de cada tarea:** notas, prioridad, restricción y fecha límite (doble clic en el número de fila).
+- **Imprimir o guardar como PDF** ajustado a una página.
+- Varios proyectos con pantalla de inicio, tema claro u oscuro (claro por defecto) y deshacer/rehacer.
 
 ## Formatos
 
 | Formato | Para qué |
 |---|---|
-| `.csv` | Abrir en Excel o Google Sheets, y volver a importarlo. |
-| `.xml` | Intercambio con MS Project, ProjectLibre y GanttProject (formato XML de MS Project). |
+| `.csv` | Abrir en Excel o Google Sheets, y volver a importarlo. No guarda el calendario de feriados. |
+| `.xml` | Intercambio con MS Project, ProjectLibre y GanttProject (formato XML de MS Project). Incluye calendario, tipos de vínculo, restricciones, notas y línea base. |
 | `.json` | Copia completa de Trazo. |
 
 Los archivos `.mpp` de MS Project no se abren directamente: guárdalos antes como XML desde MS Project.
@@ -34,4 +36,4 @@ Los proyectos se guardan automáticamente en el navegador (`localStorage`). Camb
 
 ## Limitaciones
 
-Solo dependencias de tipo fin a inicio. Sin líneas base, nivelación de recursos ni calendarios con feriados. La compatibilidad del XML con MS Project no está verificada en el programa original.
+Sin nivelación de recursos, costos ni tareas periódicas. Un solo calendario por proyecto. La compatibilidad del XML con MS Project no está verificada en el programa original. Imprimir solo funciona en la versión descargada (no dentro del visor de Claude).
