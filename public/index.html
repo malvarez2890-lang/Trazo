@@ -298,6 +298,8 @@ body.home-mode #bAcct+#bTheme{margin-left:0}
 .acard{display:grid;gap:4px;padding:12px;border:1px solid var(--line);border-radius:10px;margin-top:10px}
 .acard b{font-size:15px}
 .btn.danger{color:var(--crit)}
+.btn.primary.dng{background:var(--crit);border-color:var(--crit);color:#fff}
+#udlg{width:min(440px,92vw)}#udlg h2{margin:0 0 6px}
 
 .land{display:none;flex:1;min-height:0;overflow:auto;background:var(--bg)}
 body.land-mode .land{display:block}
@@ -534,6 +536,16 @@ body.land-mode .top,body.land-mode .tools,body.land-mode .home,body.land-mode .s
   <div class="hollist" id="holList"></div>
   <div class="row"><button class="btn primary" id="calClose">Listo</button></div>
 </dialog>
+<dialog id="udlg">
+  <form id="uForm" method="dialog" novalidate>
+    <h2 id="uTitle"></h2>
+    <p id="uMsg" class="ainfo" style="font-size:14px;color:var(--ink);line-height:1.5"></p>
+    <div class="af" id="uFields"></div>
+    <div class="aerr" id="uErr"></div>
+    <div class="row"><button type="button" class="btn" id="uCancel">Cancelar</button><button class="btn primary" id="uOk">Aceptar</button></div>
+  </form>
+</dialog>
+
 <dialog id="acctdlg">
   <h2 id="acTitle">Tu cuenta</h2>
   <div id="acBody"></div>
@@ -1578,6 +1590,22 @@ function paintAcct(){
   const n=$('acctNote'); if(n) n.hidden=!!ACC;
   if($('acctdlg').open) renderAcct();
 }
+function askUI(o){ return new Promise(res=>{
+  const d=$('udlg'), ok=$('uOk'); let done=false;
+  $('uTitle').textContent=o.title; $('uMsg').textContent=o.msg||''; $('uMsg').hidden=!o.msg; $('uErr').textContent='';
+  $('uFields').innerHTML=(o.fields||[]).map(f=>'<label>'+esc(f.label)+'<input id="uf_'+f.id+'" type="'+(f.type||'text')+'" '+(f.min?'minlength="'+f.min+'" ':'')+'required autocomplete="'+(f.ac||'off')+'"></label>').join('');
+  ok.textContent=o.ok||'Aceptar'; ok.className='btn primary'+(o.danger?' dng':'');
+  const fin=v=>{ if(done) return; done=true; d.close(); res(v); };
+  $('uCancel').onclick=()=>fin(null); d.oncancel=e=>{ e.preventDefault(); fin(null); };
+  $('uForm').onsubmit=async e=>{
+    e.preventDefault(); const v={}; let bad=false;
+    (o.fields||[]).forEach(f=>{ const el=$('uf_'+f.id); v[f.id]=el.value; if(!el.checkValidity()){ bad=true; $('uErr').textContent=el.validity.valueMissing?'Completa todos los campos.':'Mínimo '+f.min+' caracteres.'; } });
+    if(bad) return;
+    if(o.submit){ ok.disabled=true; const er=await o.submit(v); ok.disabled=false; if(er){ $('uErr').textContent=er; return; } }
+    fin(v);
+  };
+  d.showModal(); const f0=$('uFields').querySelector('input'); if(f0) f0.focus(); else ok.focus();
+}); }
 let acMode='login', acErr='', acBusy=false, acEm='', acNm='';
 function renderAcct(){
   const B=$('acBody'), T=$('acTitle');
@@ -1597,15 +1625,18 @@ function renderAcct(){
     $('acOut').onclick=async()=>{
       await syncNow();
       const pend=Object.values(DB.projects).some(pr=>!pr.synced||pr.updated>pr.synced)||Object.keys(DB.deleted).length;
-      if(pend&&!confirm('Hay cambios que todavía no se subieron a tu cuenta y se perderían al cerrar sesión. ¿Cerrar sesión igualmente?')) return;
+      if(pend&&!(await askUI({title:'Cerrar sesión',msg:'Hay cambios que todavía no se subieron a tu cuenta y se perderían al cerrar sesión. ¿Cerrar sesión igualmente?',ok:'Cerrar sesión',danger:true}))) return;
       try{ await apiCall('/logout',{method:'POST'}); }catch(e){}
       setSession('',null); DB={projects:{},current:null,deleted:{},since:0}; saveLocal(); syncSt='';
       $('acctdlg').close(); goHome(); toast('Sesión cerrada. Tus proyectos siguen en tu cuenta.',false);
     };
-    $('acPass').onclick=()=>{ const cur=prompt('Contraseña actual:'); if(cur===null) return; const nw=prompt('Contraseña nueva (mínimo 8 caracteres):'); if(nw===null) return;
-      apiCall('/me',{method:'PUT',body:{current:cur,password:nw}}).then(()=>{ acErr=''; toast('Contraseña cambiada',false); }).catch(e=>{ acErr=e.message; renderAcct(); }); };
+    $('acPass').onclick=async()=>{
+      const r=await askUI({title:'Cambiar contraseña',fields:[{id:'cur',label:'Contraseña actual',type:'password',ac:'current-password'},{id:'nw',label:'Contraseña nueva (mínimo 8 caracteres)',type:'password',min:8,ac:'new-password'}],ok:'Cambiar contraseña',
+        submit:async v=>{ try{ await apiCall('/me',{method:'PUT',body:{current:v.cur,password:v.nw}}); return ''; }catch(e){ return e.message; } }});
+      if(r) toast('Contraseña cambiada',false);
+    };
     $('acDel').onclick=async()=>{
-      if(!confirm('Esto borra tu cuenta y todos los proyectos guardados en la nube. No se puede deshacer. ¿Continuar?')) return;
+      if(!(await askUI({title:'Eliminar mi cuenta',msg:'Esto borra tu cuenta y todos los proyectos guardados en la nube. No se puede deshacer.',ok:'Eliminar cuenta',danger:true}))) return;
       try{ await apiCall('/me',{method:'DELETE'}); setSession('',null); DB.since=0; DB.deleted={}; Object.values(DB.projects).forEach(p=>delete p.synced); saveLocal(); $('acctdlg').close(); toast('Cuenta eliminada. Los proyectos de este navegador siguen aquí.',false); }catch(e){ acErr=e.message; renderAcct(); }
     };
     return;
