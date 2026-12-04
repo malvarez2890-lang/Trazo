@@ -276,9 +276,23 @@ dialog.wide{width:min(640px,94vw)}
 @media (max-width:760px){:root{--left:640px}.stats{margin-left:0}.empty-card .steps{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:no-preference){.btn{transition:background .12s}}
 
+/* barra de herramientas: misma altura en todas las pestañas */
+.tools{height:58px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;align-items:center;scrollbar-width:thin}
+.tools>*{flex:none}
+.menu-list{position:fixed;right:auto}
+.tools>.btn,.tools .menu>.btn,.tools .seg,.tools .grp{height:38px;box-sizing:border-box}
+.tools .grp .btn{height:30px}
+.tools .seg button{height:30px;padding-top:0;padding-bottom:0}
+.tools .menu{display:inline-flex}
+/* ventanas de recursos y costos: tamaño fijo */
+#rcdlg[open]{display:flex;flex-direction:column;height:min(680px,90vh)}
+#rcdlg .rcbody{flex:1;min-height:0;max-height:none}
 .pname{min-width:160px;flex:1 1 220px}
 .stat{min-width:0;padding:6px 10px}
-.stats{flex-wrap:nowrap}
+.top{flex-wrap:nowrap}
+.stats{flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none;flex:0 1 auto}
+.stat{flex:none}
+.pname{min-width:120px}
 #bAcct,#bTheme{flex:none}
 .rtabs{display:flex;gap:2px;padding:2px 20px 0;border-bottom:1px solid var(--line)}
 .rtabs button{background:none;border:0;border-bottom:2px solid transparent;padding:7px 14px;font-weight:600;color:var(--muted);border-radius:6px 6px 0 0}
@@ -1434,7 +1448,7 @@ function renderRc(){
 
 /* ---------- Menús desplegables ---------- */
 const menus=['menu','colMenu','blMenu'].map($);
-menus.forEach(m=>{ m.querySelector('.menubtn').onclick=e=>{ e.stopPropagation(); const open=!m.classList.contains('open'); menus.forEach(x=>x.classList.remove('open')); if(open) m.classList.add('open'); }; m.querySelector('.menu-list').addEventListener('click',e=>e.stopPropagation()); });
+menus.forEach(m=>{ m.querySelector('.menubtn').onclick=e=>{ e.stopPropagation(); const open=!m.classList.contains('open'); menus.forEach(x=>x.classList.remove('open')); if(open){ m.classList.add('open'); const b=m.querySelector('.menubtn').getBoundingClientRect(), l=m.querySelector('.menu-list'); l.style.top=(b.bottom+6)+'px'; const w=l.offsetWidth||250; l.style.left=Math.max(8,Math.min(b.left,innerWidth-w-8))+'px'; l.style.right='auto'; } }; m.querySelector('.menu-list').addEventListener('click',e=>e.stopPropagation()); });
 document.addEventListener('click',()=>menus.forEach(x=>x.classList.remove('open')));
 
 /* columnas */
