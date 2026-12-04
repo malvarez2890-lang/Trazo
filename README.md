@@ -53,3 +53,12 @@ Trazo funciona sin cuenta (los proyectos quedan en el navegador). Con una cuenta
 3. En el Worker `trazo`: **Settings → Domains & Routes → Add → Custom domain** y escribe `trazo.elbunkerservers.com`. Antes hay que borrar el registro CNAME actual de ese subdominio en el DNS, porque lo reemplaza el Worker.
 
 Las tablas se crean solas la primera vez que alguien se registra. Cada cambio en `main` se vuelve a desplegar automáticamente.
+
+## Costos, recursos y más
+
+- **Recursos y costos** (pestaña de la barra): tarifas por hora, moneda y horas por día; costo y horas-hombre por tarea y por grupo; costo fijo por tarea; resumen del proyecto y curva S. En **Responsable** se pueden poner varios nombres separados por coma.
+- **Barra de herramientas por pestañas**: Tarea, Vista, Proyecto y Recursos y costos.
+- **Unir tareas arrastrando**: desde el círculo al final de una barra del Gantt hasta otra tarea.
+- **Duplicar, copiar y pegar** filas (Ctrl+D, Ctrl+C, Ctrl+V) y menú de clic derecho.
+- **Plantillas** de proyecto (Construcción, Software, Evento) en el inicio.
+- El botón "atrás" del navegador navega entre bienvenida, proyectos y proyecto abierto.

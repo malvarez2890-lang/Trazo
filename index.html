@@ -276,6 +276,66 @@ dialog.wide{width:min(640px,94vw)}
 @media (max-width:760px){:root{--left:640px}.stats{margin-left:0}.empty-card .steps{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:no-preference){.btn{transition:background .12s}}
 
+.pname{min-width:160px;flex:1 1 220px}
+.stat{min-width:0;padding:6px 10px}
+.stats{flex-wrap:nowrap}
+#bAcct,#bTheme{flex:none}
+.rtabs{display:flex;gap:2px;padding:2px 20px 0;border-bottom:1px solid var(--line)}
+.rtabs button{background:none;border:0;border-bottom:2px solid transparent;padding:7px 14px;font-weight:600;color:var(--muted);border-radius:6px 6px 0 0}
+.rtabs button:hover{color:var(--ink)}
+.rtabs button.on{color:var(--accent-strong);border-bottom-color:var(--accent)}
+body.home-mode .rtabs{display:none}
+.tools .right{display:contents}
+.tools[data-active="tarea"] [data-tab]:not([data-tab="tarea"]),.tools[data-active="vista"] [data-tab]:not([data-tab="vista"]),
+.tools[data-active="proyecto"] [data-tab]:not([data-tab="proyecto"]),.tools[data-active="recursos"] [data-tab]:not([data-tab="recursos"]){display:none !important}
+.bar .lbl{left:calc(100% + 22px)}
+.bar .lk{position:absolute;right:-17px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:var(--panel);border:2px solid var(--accent);cursor:crosshair;opacity:0;transition:opacity .12s;z-index:4}
+.rrow:hover .bar .lk,.rrow.sel .bar .lk{opacity:.9}.bar .lk:hover{opacity:1;background:var(--accent)}
+#lkline{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99;display:none}
+#lkline line{stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4}#lkline circle{fill:var(--accent)}
+body.linking,body.linking *{cursor:crosshair !important}
+.rrow.lktgt{background:var(--accent-soft) !important;outline:2px solid var(--accent);outline-offset:-2px}
+.ctx{position:fixed;z-index:120;min-width:200px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px #0003;padding:5px}
+.ctx[hidden]{display:none}
+.ctx button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:7px 10px;font:inherit}
+.ctx button:hover:not(:disabled){background:var(--accent-soft)}.ctx button:disabled{opacity:.4;cursor:default}
+.ctx hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+.c-hrs,.c-cost{font-variant-numeric:tabular-nums}
+.tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:6px}
+.tpl{display:grid;gap:4px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tpl:hover{border-color:var(--accent)}.tpl b{font-size:15px}.tpl>span:last-child{color:var(--muted);font-size:12.5px;line-height:1.4}
+.tpl .ti{width:34px;height:34px;border-radius:9px;background:var(--accent-soft);color:var(--accent-strong);display:grid;place-items:center;margin-bottom:4px}
+.tpl .ti svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.tpls{grid-template-columns:1fr}}
+#rcdlg{width:min(900px,95vw)}
+.rchead{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:6px}.rchead h2{margin:0}
+.rctabs{display:flex;gap:2px;background:var(--line2);border-radius:9px;padding:3px}
+.rctabs button{background:none;border:0;border-radius:7px;padding:6px 12px;font-weight:600;color:var(--muted)}
+.rctabs button.on{background:var(--panel);color:var(--accent-strong);box-shadow:0 1px 2px #0002}
+.rcbody{max-height:62vh;overflow:auto;padding:4px 2px}
+.rcbody h4{margin:14px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-strong)}
+.mu{color:var(--muted);font-size:12.5px;line-height:1.5}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:8px 0 6px}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.kpi b{display:block;font-size:19px;letter-spacing:-.02em}.kpi span{font-size:11.5px;color:var(--muted)}
+.kpi.bad b{color:var(--crit)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+.stk{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line);margin:4px 0 6px}
+.ls{margin:0;padding-left:0;list-style:none;font-size:13px}.ls li{padding:3px 0;border-bottom:1px solid var(--line2)}
+.tb{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.tb th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.tb td{padding:6px 8px;border-bottom:1px solid var(--line2);font-variant-numeric:tabular-nums}
+.tb tr.sm td{font-weight:700;background:var(--line2)}
+.tb input{width:110px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px 8px}
+.mbar{display:block;width:90px;height:8px;border-radius:4px;background:var(--line)}.mbar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.rcset{display:flex;gap:14px;margin:8px 0}.rcset label{display:grid;gap:3px;font-size:12px;color:var(--muted)}
+.rcset input,.rcadd input{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit}
+.rcset input{width:120px}.rcadd{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.rcadd input{min-width:180px}
+.rcrow{margin-top:10px}
+.scurve{width:100%;height:auto;max-height:340px;font-size:11px;fill:var(--muted)}
+.scurve .gl{stroke:var(--line);stroke-width:1}.scurve .pl{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round}
+.scurve .td{stroke:var(--today);stroke-width:1.5;stroke-dasharray:4 3}.scurve .tdl{fill:var(--today);font-weight:700}
+.scurve .ea{fill:#f59e0b;stroke:var(--panel);stroke-width:2}
+
 body.home-mode #bAcct{margin-left:auto}
 body.home-mode #bAcct+#bTheme{margin-left:0}
 #bAcct svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
@@ -346,13 +406,14 @@ body.land-mode .top,body.land-mode .tools,body.land-mode .home,body.land-mode .s
   <button class="btn solo" id="bTheme" aria-label="Cambiar entre tema claro y oscuro"></button>
 </header>
 
-<div class="tools" role="toolbar" aria-label="Herramientas">
+<div class="rtabs" role="tablist" aria-label="Secciones de la barra de herramientas"><button data-t="tarea" class="on" role="tab">Tarea</button><button data-t="vista" role="tab">Vista</button><button data-t="proyecto" role="tab">Proyecto</button><button data-t="recursos" role="tab">Recursos y costos</button></div>
+<div class="tools" role="toolbar" aria-label="Herramientas" data-active="tarea">
   <button class="btn solo" id="bHome" title="Volver al inicio (tus proyectos)"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Inicio</button>
-  <div class="grp">
+  <div class="grp" data-tab="tarea">
     <button class="btn primary" id="bAdd" title="Agregar una tarea debajo de la seleccionada"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Tarea</button>
     <button class="btn" id="bMs" title="Agregar un hito: un momento clave sin duración, como una entrega"><svg viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/></svg>Hito</button>
   </div>
-  <div class="grp">
+  <div class="grp" data-tab="tarea">
     <button class="btn" id="bIn" title="Convierte la tarea en subtarea de la que está arriba (la de arriba pasa a ser un grupo)"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Hacer subtarea</button>
     <button class="btn" id="bOut" title="Saca la tarea del grupo en el que está"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Quitar subtarea</button>
     <button class="btn" id="bUp" title="Subir una posición" aria-label="Subir una posición"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
@@ -360,17 +421,27 @@ body.land-mode .top,body.land-mode .tools,body.land-mode .home,body.land-mode .s
     <button class="btn" id="bDet" title="Detalles de la tarea: notas, restricciones, fecha límite, prioridad (también doble clic en el número de fila)"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>Detalles</button>
     <button class="btn" id="bDel" title="Eliminar la tarea seleccionada (y sus subtareas)"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Eliminar</button>
   </div>
-  <div class="grp">
+  <div class="grp" data-tab="tarea">
     <button class="btn" id="bUndo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
     <button class="btn" id="bRedo" title="Rehacer (Ctrl+Y)" aria-label="Rehacer (Ctrl+Y)"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button>
   </div>
+  <div class="grp" data-tab="tarea">
+    <button class="btn" id="bDup" title="Duplicar la tarea seleccionada (Ctrl+D)"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>Duplicar</button>
+    <button class="btn" id="bCopy" title="Copiar la tarea y sus subtareas (Ctrl+C)">Copiar</button>
+    <button class="btn" id="bPaste" title="Pegar debajo de la tarea seleccionada (Ctrl+V)">Pegar</button>
+  </div>
+  <div class="grp" data-tab="recursos">
+    <button class="btn" id="bSum" title="Avance, atrasos, hitos y carga por responsable"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Resumen</button>
+    <button class="btn" id="bRes" title="Recursos, tarifas por hora, moneda y horas por día"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5M16 5a3.5 3.5 0 010 7M18 14.8c2 .6 3.5 2.2 3.5 5.2"/></svg>Recursos</button>
+    <button class="btn" id="bCost" title="Costos, horas-hombre y curva S"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.4-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.7-2.5 1.8 0 2.5 5 1.3 5 3.9 0 1.1-1.1 1.8-2.5 1.8-1.2 0-2.2-.5-2.6-1.3M12 6.5V8M12 16v1.5"/></svg>Costos</button>
+  </div>
   <div class="right">
-    <button class="btn solo" id="bFilt" title="Filtrar, ordenar y agrupar las tareas"><svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>Filtros</button>
-    <div class="menu" id="colMenu">
+    <button class="btn solo" data-tab="vista" id="bFilt" title="Filtrar, ordenar y agrupar las tareas"><svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>Filtros</button>
+    <div class="menu" id="colMenu" data-tab="vista">
       <button class="btn solo menubtn" id="bCols" title="Elegir qué columnas se ven en la tabla">Columnas ▾</button>
       <div class="menu-list mw" role="menu"><div id="colList"></div></div>
     </div>
-    <div class="menu" id="blMenu">
+    <div class="menu" id="blMenu" data-tab="proyecto">
       <button class="btn solo menubtn" id="bBL" title="Guarda el plan actual para comparar después cuánto se desvía">Línea base ▾</button>
       <div class="menu-list mw" role="menu">
         <button id="blSave">Guardar línea base (plan de hoy)</button>
@@ -379,16 +450,16 @@ body.land-mode .top,body.land-mode .tools,body.land-mode .home,body.land-mode .s
         <div class="info" id="blInfo"></div>
       </div>
     </div>
-    <button class="btn solo" id="bCal" title="Días laborables, feriados y vacaciones"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/></svg>Calendario</button>
-    <button class="btn solo" id="bCrit" aria-pressed="false" title="Resalta en naranja las tareas que, si se atrasan, atrasan todo el proyecto"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Ruta crítica</button>
-    <button class="btn solo" id="bToday" title="Ir a la fecha de hoy">Hoy</button>
-    <div class="seg" id="zoom" role="group" aria-label="Escala del tiempo">
+    <button class="btn solo" data-tab="proyecto" id="bCal" title="Días laborables, feriados y vacaciones"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/></svg>Calendario</button>
+    <button class="btn solo" data-tab="vista" id="bCrit" aria-pressed="false" title="Resalta en naranja las tareas que, si se atrasan, atrasan todo el proyecto"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Ruta crítica</button>
+    <button class="btn solo" data-tab="vista" id="bToday" title="Ir a la fecha de hoy">Hoy</button>
+    <div class="seg" id="zoom" data-tab="vista" role="group" aria-label="Escala del tiempo">
       <button data-w="28" aria-pressed="true">Días</button>
       <button data-w="12" aria-pressed="false">Semanas</button>
       <button data-w="4" aria-pressed="false">Meses</button>
     </div>
-    <button class="btn solo" id="bPrint" title="Imprimir o guardar como PDF" aria-label="Imprimir o guardar como PDF"><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2M7 14h10v7H7z"/></svg>Imprimir</button>
-    <button class="btn solo" id="bHelp" title="Cómo usar Trazo" aria-label="Ayuda"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1-1.5 2M12 17h.01"/></svg></button>
+    <button class="btn solo" data-tab="proyecto" id="bPrint" title="Imprimir o guardar como PDF" aria-label="Imprimir o guardar como PDF"><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2M7 14h10v7H7z"/></svg>Imprimir</button>
+    <button class="btn solo" id="bHelp" style="margin-left:auto" title="Cómo usar Trazo" aria-label="Ayuda"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1-1.5 2M12 17h.01"/></svg></button>
     <div class="menu" id="menu">
       <button class="btn solo menubtn" id="bMenu" aria-haspopup="true">Archivo ▾</button>
       <div class="menu-list" role="menu">
@@ -460,6 +531,12 @@ body.land-mode .top,body.land-mode .tools,body.land-mode .home,body.land-mode .s
       <button class="tile" id="hOpen"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 012-2h4l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2z"/></svg></div><div><b>Abrir un archivo</b><span>Excel (.csv), MS Project (.xml) o Trazo (.json)</span></div></button>
       <button class="tile" id="hSample"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div><div><b>Ver un ejemplo</b><span>Un proyecto de muestra para explorar</span></div></button>
     </div>
+    <div class="sec"><h3>Empieza con una plantilla</h3></div>
+    <div class="tpls">
+      <button class="tpl" data-tpl="obra"><span class="ti"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg></span><b>Construcción</b><span>Permisos, obra gruesa, instalaciones y entrega</span></button>
+      <button class="tpl" data-tpl="soft"><span class="ti"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><b>Software</b><span>Requisitos, sprints, pruebas y lanzamiento</span></button>
+      <button class="tpl" data-tpl="evento"><span class="ti"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b>Evento</b><span>Lugar, proveedores, invitaciones y montaje</span></button>
+    </div>
     <div class="acctnote" id="acctNote" hidden><span><b>Guarda tus proyectos en la nube.</b> Crea una cuenta y ábrelos desde cualquier equipo.</span><button class="btn primary" id="acctNoteBtn">Entrar o crear cuenta</button></div>
     <div class="sec"><h3>Tus proyectos</h3><button class="btn solo" id="hBackup" title="Descarga todos tus proyectos en un solo archivo">Respaldar todos (.json)</button></div>
     <div class="cards" id="cards"></div>
@@ -491,7 +568,7 @@ body.land-mode .top,body.land-mode .tools,body.land-mode .home,body.land-mode .s
 <main class="sheet" id="sheet" hidden>
   <div class="inner" id="inner">
     <section class="left" id="left">
-      <div class="hrow cols"><div>Nº</div><div>Tarea</div><div class="c-dur" style="text-align:right" title="Duración en días laborables">Días</div><div class="c-start" title="Fecha de inicio (no antes de esta fecha)">Inicio</div><div class="c-end" >Fin</div><div class="c-pred" title="Números de fila de las tareas previas. Ejemplos: 2, 4CC+1, 6FF">Predecesoras</div><div class="c-pct" style="text-align:right" title="Porcentaje completado">%</div><div class="c-res" >Responsable</div><div class="c-prio" >Prioridad</div><div class="c-slack" title="Días que puede atrasarse sin atrasar el proyecto">Holgura</div><div class="c-dl" >Fecha límite</div><div class="c-notes" >Notas</div><div class="c-var" title="Días de diferencia del fin respecto a la línea base">Desvío</div></div>
+      <div class="hrow cols"><div>Nº</div><div>Tarea</div><div class="c-dur" style="text-align:right" title="Duración en días laborables">Días</div><div class="c-start" title="Fecha de inicio (no antes de esta fecha)">Inicio</div><div class="c-end" >Fin</div><div class="c-pred" title="Números de fila de las tareas previas. Ejemplos: 2, 4CC+1, 6FF">Predecesoras</div><div class="c-pct" style="text-align:right" title="Porcentaje completado">%</div><div class="c-res" >Responsable</div><div class="c-prio" >Prioridad</div><div class="c-slack" title="Días que puede atrasarse sin atrasar el proyecto">Holgura</div><div class="c-dl" >Fecha límite</div><div class="c-notes" >Notas</div><div class="c-hrs" title="Horas-hombre: duración × horas por día × personas asignadas">Horas</div><div class="c-cost" title="Tarifa por hora × horas, más costo fijo">Costo</div><div class="c-fix" title="Gasto adicional de la tarea">Costo fijo</div><div class="c-var" title="Días de diferencia del fin respecto a la línea base">Desvío</div></div>
       <div id="lrows"></div>
       <div class="splitter" id="splitter" style="right:-3px" title="Arrastra para cambiar el ancho de la tabla"></div>
     </section>
@@ -536,6 +613,12 @@ body.land-mode .top,body.land-mode .tools,body.land-mode .home,body.land-mode .s
   <div class="hollist" id="holList"></div>
   <div class="row"><button class="btn primary" id="calClose">Listo</button></div>
 </dialog>
+<dialog id="rcdlg" class="wide">
+  <div class="rchead"><h2>Recursos y costos</h2><div class="rctabs" id="rcTabs"><button data-t="resumen">Resumen</button><button data-t="recursos">Recursos</button><button data-t="costos">Costos</button><button data-t="curva">Curva S</button></div></div>
+  <div id="rcBody" class="rcbody"></div>
+  <div class="row"><button class="btn primary" id="rcClose">Listo</button></div>
+</dialog>
+
 <dialog id="udlg">
   <form id="uForm" method="dialog" novalidate>
     <h2 id="uTitle"></h2>
@@ -595,7 +678,9 @@ function normCal(c){
   const seen=new Set(), holidays=[];
   ((c&&c.holidays)||[]).forEach(h=>{ if(h&&isoOk(h.d)&&!seen.has(h.d)){ seen.add(h.d); holidays.push({d:h.d,n:String(h.n||'').slice(0,60)}); } });
   holidays.sort((a,b)=>a.d<b.d?-1:1);
-  return {days,holidays};
+  const rates={}; if(c&&c.rates&&typeof c.rates==='object') Object.keys(c.rates).slice(0,200).forEach(k=>{ const v=Number(c.rates[k]); if(k&&isFinite(v)&&v>=0) rates[String(k).slice(0,60)]=v; });
+  const hpd=Math.max(1,Math.min(24,Number(c&&c.hpd)||8)), cur=String((c&&c.cur)||'$').slice(0,4);
+  return {days,holidays,rates,hpd,cur};
 }
 function applyCal(cal){
   const c=normCal(cal), hol=new Map();
@@ -621,6 +706,10 @@ const defStartIso = () => isoOf(dayOf(idxStart(todayNum)));
 const LT = {FS:'FS',FC:'FS',SS:'SS',CC:'SS',FF:'FF',SF:'SF',CF:'SF'};
 const LCODE = {FS:'',SS:'CC',FF:'FF',SF:'CF'};
 const PRIO = {A:'Alta',M:'Media',B:'Baja'};
+/* PRO:v1 */
+const resList=str=>{ const o=[]; String(str||'').split(/[,;]+/).forEach(x=>{ x=x.trim(); if(x&&!o.includes(x)) o.push(x); }); return o; };
+const nf=v=>(Math.round(v*10)/10).toLocaleString('es');
+const money=v=>((S.cal&&S.cal.cur)||'$')+Math.round(v).toLocaleString('es');
 
 /* ---------- Estado ---------- */
 const KEY='trazo.v2', OLDKEY='trazo.v1';
@@ -663,7 +752,8 @@ function sample(){
     T('Sitio publicado',2,0,[P(20)],0,'')
   ];
   const y=new Date().getFullYear();
-  return {name:'Lanzamiento de sitio web (ejemplo)',tasks:t,cal:{days:[1,1,1,1,1,0,0],holidays:[{d:y+'-12-25',n:'Navidad'},{d:(y+1)+'-01-01',n:'Año Nuevo'}]},baseAt:''};
+  const rates={}; let kk=0; t.forEach(x=>{ resList(x.res).forEach(n=>{ if(!(n in rates)) rates[n]=[18,22,15,25,20][kk++%5]; }); });
+  return {name:'Lanzamiento de sitio web (ejemplo)',tasks:t,cal:{days:[1,1,1,1,1,0,0],holidays:[{d:y+'-12-25',n:'Navidad'},{d:(y+1)+'-01-01',n:'Año Nuevo'}],rates,hpd:8,cur:'$'},baseAt:''};
 }
 
 function normalize(o){
@@ -677,7 +767,8 @@ function normalize(o){
     pct:Math.max(0,Math.min(100,Math.round(Number(t.pct)||0))),
     res:String(t.res||''), collapsed:!!t.collapsed,
     notes:String(t.notes||''), prio:PRIO[t.prio]?t.prio:'', con:t.con==='MSO'?'MSO':'SNET',
-    dl:isoOk(t.dl)?t.dl:'', bs:isoOk(t.bs)?t.bs:'', bf:isoOk(t.bf)?t.bf:''
+    dl:isoOk(t.dl)?t.dl:'', bs:isoOk(t.bs)?t.bs:'', bf:isoOk(t.bf)?t.bf:'',
+    fix:Math.max(0,Number(t.fix)||0)
   }));
   const seen=new Set(); tasks.forEach(t=>{ while(seen.has(t.id)) t.id+=1000; seen.add(t.id); });
   if(tasks.length) tasks[0].level=0;
@@ -707,7 +798,7 @@ function compute(){
   const byId=new Map(); T.forEach((t,i)=>byId.set(t.id,i));
   for(const k in R) delete R[k];
   const summ=T.map((_,i)=>isSummary(i));
-  T.forEach((t,i)=>{ R[t.id]={i,summary:summ[i],s:0,e:0,slack:0,crit:false,bad:[],cycle:false,conflict:false,late:false,pct:t.pct,dv:null,startIso:'',finIso:''}; });
+  T.forEach((t,i)=>{ R[t.id]={i,summary:summ[i],s:0,e:0,slack:0,crit:false,bad:[],cycle:false,conflict:false,late:false,pct:t.pct,dv:null,startIso:'',finIso:'',hrs:0,cost:0,earned:0}; });
   const preds=T.map((t,i)=>{ const out=[]; t.preds.forEach(p=>{ const j=byId.get(p.id); if(j===undefined||j===i||summ[j]||summ[i]) R[t.id].bad.push(p.id); else out.push({j,lag:p.lag,t:p.t||'FS'}); }); return out; });
   const succ=T.map(()=>[]); preds.forEach((ps,i)=>ps.forEach(p=>succ[p.j].push({i,lag:p.lag,t:p.t})));
   const dur=i=>T[i].dur||0;
@@ -730,6 +821,9 @@ function compute(){
     for(let j=i+1;j<end;j++){ const r=R[T[j].id]; s=Math.min(s,r.s); e=Math.max(e,r.e); if(!r.summary){ const d=Math.max(T[j].dur,0); w+=d; pw+=d*T[j].pct; } }
     const r=R[T[i].id]; r.s=s; r.e=e; r.pct=w?Math.round(pw/w):0;
   }
+  { const hpd=(S.cal&&S.cal.hpd)||8, rt=(S.cal&&S.cal.rates)||{};
+    T.forEach((t,i)=>{ const r=R[t.id]; if(r.summary) return; const names=resList(t.res), d=t.dur||0; r.hrs=d*hpd*names.length; r.cost=names.reduce((a,nm)=>a+(rt[nm]||0)*d*hpd,0)+(Number(t.fix)||0); r.earned=r.cost*r.pct/100; });
+    for(let i=n-1;i>=0;i--) if(summ[i]){ const end=blockEnd(i); let h=0,c=0,ea=0; for(let j=i+1;j<end;j++){ const rj=R[T[j].id]; if(!rj.summary){ h+=rj.hrs; c+=rj.cost; ea+=rj.earned; } } const r=R[T[i].id]; r.hrs=h; r.cost=c; r.earned=ea; } }
   let pend=-Infinity, pstart=Infinity;
   for(let i=0;i<n;i++){ const r=R[T[i].id]; pend=Math.max(pend,r.e); pstart=Math.min(pstart,r.s); }
   const LF=new Array(n).fill(null), bs=new Array(n).fill(0);
@@ -793,6 +887,9 @@ const COLS=[
   {id:'slack',label:'Holgura',w:72,def:0,h:'Días que puede atrasarse sin atrasar el proyecto'},
   {id:'dl',label:'Fecha límite',w:124,def:0},
   {id:'notes',label:'Notas',w:180,def:0},
+  {id:'hrs',label:'Horas',w:84,def:0,h:'Duración en días × horas por día × personas asignadas'},
+  {id:'cost',label:'Costo',w:92,def:0,h:'Tarifa por hora de cada responsable × horas, más el costo fijo'},
+  {id:'fix',label:'Costo fijo',w:92,def:0,h:'Gasto adicional de la tarea (materiales, arriendos…)'},
   {id:'var',label:'Desvío',w:74,def:1,h:'Días de diferencia del fin respecto a la línea base'}
 ];
 let colsOn=(()=>{ try{ const a=JSON.parse(localStorage.getItem('trazo.cols')); if(Array.isArray(a)) return new Set(a); }catch(e){} return new Set(COLS.filter(c=>c.def).map(c=>c.id)); })();
@@ -887,6 +984,9 @@ function buildRows(){
       <div class="c-slack numc"></div>
       <div class="c-dl"><input class="f-dl f-date" type="date" aria-label="Fecha límite"></div>
       <div class="c-notes"><input class="f-notes" aria-label="Notas" placeholder="Agregar nota"></div>
+      <div class="c-hrs numc"></div>
+      <div class="c-cost numc"></div>
+      <div class="c-fix"><input class="f-fix" type="number" min="0" aria-label="Costo fijo"></div>
       <div class="c-var numc"></div>
     </div>`;
     Rr+=`<div class="rrow" data-id="${t.id}"></div>`;
@@ -945,6 +1045,8 @@ function refresh(){
     setv('.f-dl',t.dl).classList.toggle('empty',!t.dl);
     setv('.f-notes',t.notes);
     L.querySelector('.c-slack').textContent=r.summary?'':r.slack+' d';
+    L.querySelector('.c-hrs').textContent=r.hrs?nf(r.hrs)+' h':''; L.querySelector('.c-cost').textContent=r.cost?money(r.cost):'';
+    setv('.f-fix',t.fix||0).disabled=r.summary;
     const vr=L.querySelector('.c-var'); vr.textContent=r.dv===null?'':(r.dv>0?'+'+r.dv:r.dv)+' d'; vr.classList.toggle('badv',r.dv>0); vr.classList.toggle('goodv',r.dv<0);
     // Gantt
     const crit=showCrit&&r.crit, left=(dayOf(r.s)-minDay)*W;
@@ -957,7 +1059,7 @@ function refresh(){
       html+=`<div class="ms ${crit?'crit':''}" data-drag="move" style="left:${left}px" title="${esc(t.name)} · ${fmtIso(r.startIso)}"></div><span class="mslbl" style="left:${left+14}px">${esc(t.name)}</span>`;
     } else {
       const w=(dayOf(r.e-1)+1-minDay)*W-left;
-      html+=`<div class="bar ${crit?'crit':''} ${r.late?'late':''}" data-drag="move" style="left:${left}px;width:${w}px" title="${esc(t.name)} · ${fmtIso(r.startIso)} → ${fmtIso(r.finIso)} · holgura ${r.slack} d"><div class="prog" style="width:${r.pct}%"></div><span class="lbl">${esc(t.res||'')}</span><div class="grip" data-drag="resize"></div></div>`;
+      html+=`<div class="bar ${crit?'crit':''} ${r.late?'late':''}" data-drag="move" style="left:${left}px;width:${w}px" title="${esc(t.name)} · ${fmtIso(r.startIso)} → ${fmtIso(r.finIso)} · holgura ${r.slack} d"><div class="prog" style="width:${r.pct}%"></div><span class="lbl">${esc(t.res||'')}</span><div class="grip" data-drag="resize"></div><i class="lk" data-drag="link" title="Arrastra hasta otra tarea para unirlas"></i></div>`;
     }
     if(t.dl&&!r.summary){ const dx=(dayNum(t.dl)+1-minDay)*W; html+=`<div class="dlm ${r.late?'late':''}" style="left:${dx}px" title="Fecha límite: ${fmtIso(t.dl)}"></div>`; }
     Rr.innerHTML=html;
@@ -1027,19 +1129,20 @@ function stats(){
   const M=S._meta,T=S.tasks; let w=0,pw=0;
   T.forEach(t=>{ if(!R[t.id].summary){ w+=t.dur; pw+=t.dur*t.pct; } });
   const pct=w?Math.round(pw/w):0, has=M.pstart!==Infinity, wd=has?(M.pend-M.pstart):0;
-  let late=0; T.forEach((t,i)=>{ if(!R[t.id].summary&&statusOf(i).late) late++; });
+  let late=0,H=0,C=0; T.forEach((t,i)=>{ const r=R[t.id]; if(!r.summary){ if(statusOf(i).late) late++; H+=r.hrs; C+=r.cost; } });
   $('stats').innerHTML=
    `<div class="stat"><b>${has?fmt(dayOf(M.pstart)):'—'}</b><span>Inicio</span></div>`+
    `<div class="stat"><b>${has?fmt(dayOf(Math.max(M.pend-1,M.pstart))):'—'}</b><span>Fin</span></div>`+
    `<div class="stat"><b>${wd} d</b><span>Duración laboral</span></div>`+
    `<div class="stat"><b>${pct}%</b><span>Completado</span></div>`+
    `<div class="stat crit"><b>${M.critCount}</b><span>Tareas críticas</span></div>`+
-   (late?`<div class="stat crit"><b>${late}</b><span>Atrasadas</span></div>`:'');
+   (late?`<div class="stat crit"><b>${late}</b><span>Atrasadas</span></div>`:'')+
+   (C>0?`<div class="stat"><b>${money(C)}</b><span>Costo total</span></div>`:'')+(H>0?`<div class="stat"><b>${nf(H)} h</b><span>Horas-hombre</span></div>`:'');
 }
 
 function updateButtons(){
   const i=sel==null?-1:S.tasks.findIndex(t=>t.id===sel), has=i>=0, va=viewActive();
-  $('bDel').disabled=!has; $('bDet').disabled=!has;
+  $('bDel').disabled=!has; $('bDet').disabled=!has; $('bDup').disabled=!has; $('bCopy').disabled=!has; $('bPaste').disabled=!clip;
   $('bIn').disabled=va||!(has&&i>0&&S.tasks[i].level<=S.tasks[i-1].level);
   $('bOut').disabled=va||!(has&&S.tasks[i].level>0);
   $('bUp').disabled=va||!has; $('bDown').disabled=va||!has;
@@ -1062,7 +1165,7 @@ function undo(){ if(!undoSt.length) return; redoSt.push(snap()); restore(undoSt.
 function redo(){ if(!redoSt.length) return; undoSt.push(snap()); restore(redoSt.pop()); }
 const newId=()=>{ let m=0; S.tasks.forEach(t=>m=Math.max(m,t.id)); return m+1; };
 const selIndex=()=>sel==null?-1:S.tasks.findIndex(t=>t.id===sel);
-function blankTask(over){ return Object.assign({id:newId(),name:'Nueva tarea',level:0,dur:1,start:defStartIso(),preds:[],pct:0,res:'',collapsed:false,notes:'',prio:'',con:'SNET',dl:'',bs:'',bf:''},over||{}); }
+function blankTask(over){ return Object.assign({id:newId(),name:'Nueva tarea',level:0,dur:1,start:defStartIso(),preds:[],pct:0,res:'',collapsed:false,notes:'',prio:'',con:'SNET',dl:'',bs:'',bf:'',fix:0},over||{}); }
 
 function resetView(){ V.q='';V.status='';V.res='';V.sort='';V.dir=1;V.group=''; syncViewInputs(); }
 function addTask(milestone){
@@ -1112,6 +1215,7 @@ lrows.addEventListener('change',e=>{
   else if(c.contains('f-pct')) mutate(()=>{ t.pct=Math.max(0,Math.min(100,Math.round(Number(el.value)||0))); });
   else if(c.contains('f-prio')) mutate(()=>{ t.prio=el.value; });
   else if(c.contains('f-notes')) mutate(()=>{ t.notes=el.value; });
+  else if(c.contains('f-fix')) mutate(()=>{ t.fix=Math.max(0,Number(el.value)||0); });
   else if(c.contains('f-dl')) mutate(()=>{ t.dl=isoOk(el.value)?el.value:''; });
   else if(c.contains('f-start')){ if(!isoOk(el.value)) return; mutate(()=>{ t.start=el.value; }); }
   else if(c.contains('f-pred')){
@@ -1128,6 +1232,7 @@ rrows.addEventListener('pointerdown',e=>{
   const row=e.target.closest('.rrow[data-id]'); if(!row) return;
   const id=+row.dataset.id; select(id);
   const h=e.target.closest('[data-drag]'); if(!h) return;
+  if(h.dataset.drag==='link'){ startLink(e,id,h); return; }
   const t=S.tasks.find(x=>x.id===id), r=R[id]; const el=row.querySelector('.bar,.ms'); if(!el) return;
   drag={mode:h.dataset.drag,id,t,r,x0:e.clientX,el,left0:parseFloat(el.style.left),w0:parseFloat(el.style.width)||0,dd:0};
   el.setPointerCapture(e.pointerId); el.classList.add('drag'); e.preventDefault();
@@ -1144,11 +1249,65 @@ window.addEventListener('pointerup',()=>{
   else { const ne=idxEnd(dayOf(d.r.e-1)+d.dd); mutate(()=>{ d.t.dur=Math.max(1,ne-d.r.s+1); }); }
 });
 
+/* ---------- Unir tareas arrastrando ---------- */
+let LK=null;
+function startLink(e,id,h){
+  if(R[id].summary) return;
+  const b=h.getBoundingClientRect(); LK={id,x:b.left+b.width/2,y:b.top+b.height/2};
+  let svg=$('lkline'); if(!svg){ svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.id='lkline'; svg.innerHTML='<line/><circle r="4"/>'; document.body.appendChild(svg); }
+  svg.style.display='block'; lkMove(e); e.preventDefault(); document.body.classList.add('linking');
+}
+function lkMove(e){ const svg=$('lkline'), l=svg.querySelector('line'), c=svg.querySelector('circle'); l.setAttribute('x1',LK.x); l.setAttribute('y1',LK.y); l.setAttribute('x2',e.clientX); l.setAttribute('y2',e.clientY); c.setAttribute('cx',e.clientX); c.setAttribute('cy',e.clientY);
+  document.querySelectorAll('.rrow.lktgt').forEach(x=>x.classList.remove('lktgt'));
+  const row=lkTarget(e); if(row) row.classList.add('lktgt'); }
+function lkTarget(e){ const el=document.elementFromPoint(e.clientX,e.clientY); const row=el&&el.closest&&el.closest('.rrow[data-id]'); if(!row) return null; const id=+row.dataset.id; if(id===LK.id||R[id].summary) return null; return row; }
+window.addEventListener('pointermove',e=>{ if(LK) lkMove(e); });
+window.addEventListener('pointerup',e=>{
+  if(!LK) return; const row=lkTarget(e), from=LK.id; LK=null; $('lkline').style.display='none'; document.body.classList.remove('linking'); document.querySelectorAll('.rrow.lktgt').forEach(x=>x.classList.remove('lktgt'));
+  if(!row) return; const to=+row.dataset.id, t=S.tasks.find(x=>x.id===to);
+  if(t.preds.some(p=>p.id===from)){ toast('Esas tareas ya están unidas',false); return; }
+  const fi=S.tasks.findIndex(x=>x.id===from);
+  mutate(()=>{ t.preds=t.preds.concat([{id:from,lag:0,t:'FS'}]); });
+  toast('Unidas: la tarea '+(fi+1)+' va antes de la '+(S.tasks.findIndex(x=>x.id===to)+1));
+});
+
+/* ---------- Copiar, pegar, duplicar y menú de clic derecho ---------- */
+let clip=null;
+function copyTasks(){ const i=selIndex(); if(i<0) return; const j=blockEnd(i); clip=JSON.parse(JSON.stringify(S.tasks.slice(i,j))); toast('Copiado: '+(j-i)+(j-i===1?' fila':' filas'),false); }
+function pasteTasks(){
+  if(!clip||!clip.length) return; if(viewActive()){ resetView(); }
+  const i=selIndex(), at=i>=0?blockEnd(i):S.tasks.length, base=i>=0?S.tasks[i].level:(at?S.tasks[at-1].level:0), L0=clip[0].level;
+  let nid=newId(); const map=new Map();
+  const copy=clip.map(t=>{ const c=JSON.parse(JSON.stringify(t)); map.set(t.id,nid); c.id=nid++; return c; });
+  copy.forEach(t=>{ t.level=Math.max(0,t.level-L0+base); t.preds=t.preds.map(p=>map.has(p.id)?Object.assign({},p,{id:map.get(p.id)}):p); t.bs=''; t.bf=''; });
+  mutate(()=>{ S.tasks.splice(at,0,...copy); sel=copy[0].id; },true);
+}
+function dupTasks(){ if(selIndex()<0) return; copyTasks(); pasteTasks(); toast('Tarea duplicada',false); }
+function ctxClose(){ const m=$('ctx'); if(m) m.hidden=true; }
+function ctxOpen(e){
+  const row=e.target.closest('.lrow[data-id],.rrow[data-id]'); if(!row||document.body.classList.contains('home-mode')) return;
+  e.preventDefault(); select(+row.dataset.id);
+  let m=$('ctx'); if(!m){ m=document.createElement('div'); m.id='ctx'; m.className='ctx'; document.body.appendChild(m); m.addEventListener('click',ev=>{ const b=ev.target.closest('button'); if(!b||b.disabled) return; ctxClose(); ({add:()=>addTask(false),ms:()=>addTask(true),dup:dupTasks,copy:copyTasks,paste:pasteTasks,ind:()=>indent(1),out:()=>indent(-1),det:openDetail,del:delTask})[b.dataset.a](); }); }
+  const i=selIndex(), va=viewActive();
+  const it=(a,l,dis)=>`<button data-a="${a}" ${dis?'disabled':''}>${l}</button>`;
+  m.innerHTML=it('add','Agregar tarea debajo')+it('ms','Agregar hito debajo')+'<hr>'+it('dup','Duplicar')+it('copy','Copiar')+it('paste','Pegar',!clip)+'<hr>'+it('ind','Hacer subtarea',va||!(i>0&&S.tasks[i].level<=S.tasks[i-1].level))+it('out','Quitar subtarea',va||S.tasks[i].level===0)+'<hr>'+it('det','Detalles…')+it('del','Eliminar');
+  m.hidden=false; const w=m.offsetWidth,h=m.offsetHeight; m.style.left=Math.min(e.clientX,innerWidth-w-8)+'px'; m.style.top=Math.min(e.clientY,innerHeight-h-8)+'px';
+}
+document.addEventListener('contextmenu',ctxOpen);
+document.addEventListener('click',ctxClose); window.addEventListener('blur',ctxClose); window.addEventListener('scroll',ctxClose,true);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') ctxClose();
+  const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName); if(typing||document.body.classList.contains('home-mode')||document.querySelector('dialog[open]')) return;
+  if(!(e.ctrlKey||e.metaKey)||e.shiftKey) return; const k=e.key.toLowerCase();
+  if(k==='c'){ e.preventDefault(); copyTasks(); } else if(k==='v'){ e.preventDefault(); pasteTasks(); } else if(k==='d'){ e.preventDefault(); dupTasks(); }
+});
+
 /* ---------- Barra de herramientas ---------- */
 $('bAdd').onclick=()=>addTask(false); $('bFirst').onclick=()=>addTask(false);
 $('bMs').onclick=()=>addTask(true); $('bDel').onclick=delTask;
 $('bIn').onclick=()=>indent(1); $('bOut').onclick=()=>indent(-1); $('bUp').onclick=()=>move(-1); $('bDown').onclick=()=>move(1);
 $('bUndo').onclick=undo; $('bRedo').onclick=redo;
+$('bDup').onclick=dupTasks; $('bCopy').onclick=copyTasks; $('bPaste').onclick=pasteTasks;
 $('bSample').onclick=()=>{ mutate(()=>{ replaceCurrent(sample()); },true); };
 $('bHelp').onclick=()=>$('help').showModal(); $('helpClose').onclick=()=>$('help').close();
 $('bCrit').onclick=()=>{ showCrit=!showCrit; refresh(); };
@@ -1166,6 +1325,112 @@ document.addEventListener('keydown',e=>{
   sp.addEventListener('pointermove',e=>{ if(!on) return; leftManual=true; colSig=''; const w=Math.max(420,Math.min(1400,w0+e.clientX-x0)); document.documentElement.style.setProperty('--left',w+'px'); });
   sp.addEventListener('pointerup',()=>{ on=false; });
 })();
+
+/* ---------- Cinta de herramientas por pestañas ---------- */
+(function(){
+  const tools=document.querySelector('.tools'), tabs=document.querySelectorAll('.rtabs button');
+  function setTab(t){ tools.dataset.active=t; tabs.forEach(b=>b.classList.toggle('on',b.dataset.t===t)); try{ localStorage.setItem('trazo.tab',t); }catch(e){} }
+  tabs.forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+  let t0='tarea'; try{ t0=localStorage.getItem('trazo.tab')||'tarea'; }catch(e){} if(![...tabs].some(b=>b.dataset.t===t0)) t0='tarea'; setTab(t0);
+})();
+
+/* ---------- Plantillas ---------- */
+function fromSpec(name,spec,rates){
+  const tasks=spec.map((x,i)=>({id:i+1,name:x[0],level:x[1],dur:x[2],start:defStartIso(),preds:(x[3]||[]).map(n=>({id:n,lag:0,t:'FS'})),pct:0,res:x[4]||'',collapsed:false,notes:'',prio:'',con:'SNET',dl:'',bs:'',bf:'',fix:x[5]||0}));
+  return {name,tasks,cal:{days:[1,1,1,1,1,0,0],holidays:[],rates,hpd:8,cur:'$'},baseAt:''};
+}
+const TEMPLATES={
+  obra:()=>fromSpec('Construcción de una casa',[
+    ['Estudios y permisos',0,0],['Levantamiento y estudio de suelo',1,5,[],'Arquitecto',300],['Anteproyecto',1,10,[2],'Arquitecto'],['Planos y especialidades',1,15,[3],'Arquitecto'],['Permiso de edificación',1,20,[4],'Arquitecto',800],['Permiso aprobado',1,0,[5]],
+    ['Obra gruesa',0,0],['Instalación de faenas',1,3,[6],'Capataz',500],['Excavación y fundaciones',1,10,[8],'Capataz, Obrero',2500],['Radier',1,5,[9],'Obrero',3000],['Estructura y muros',1,20,[10],'Maestro, Obrero',6000],['Techumbre',1,10,[11],'Maestro',4000],['Obra gruesa terminada',1,0,[12]],
+    ['Instalaciones',0,0],['Electricidad',1,8,[12],'Electricista',1500],['Gasfitería',1,8,[12],'Gasfiter',1500],
+    ['Terminaciones',0,0],['Revestimientos y pisos',1,12,[15,16],'Maestro, Obrero',3500],['Pintura',1,6,[18],'Pintor',900],['Artefactos y carpintería',1,6,[19],'Maestro',2000],
+    ['Entrega',0,0],['Recepción final',1,3,[20],'Arquitecto'],['Entrega al cliente',1,0,[22]]
+  ],{Arquitecto:30,Capataz:15,Maestro:12,Obrero:8,Electricista:14,Gasfiter:14,Pintor:11}),
+  soft:()=>fromSpec('Lanzamiento de una aplicación',[
+    ['Descubrimiento',0,0],['Entrevistas y requisitos',1,5,[],'Producto'],['Diseño de la solución',1,5,[2],'Diseño'],['Alcance aprobado',1,0,[3]],
+    ['Desarrollo',0,0],['Sprint 1',1,10,[4],'Dev 1, Dev 2'],['Sprint 2',1,10,[6],'Dev 1, Dev 2'],['Sprint 3',1,10,[7],'Dev 1, Dev 2'],
+    ['Calidad',0,0],['Pruebas',1,8,[8],'QA'],['Corrección de errores',1,5,[10],'Dev 1, Dev 2'],
+    ['Lanzamiento',0,0],['Despliegue',1,2,[11],'DevOps',200],['Lanzamiento',1,0,[13]]
+  ],{Producto:25,Diseño:22,'Dev 1':28,'Dev 2':28,QA:18,DevOps:26}),
+  evento:()=>fromSpec('Organización de un evento',[
+    ['Planificación',0,0],['Definir objetivo y presupuesto',1,3,[],'Organizador'],['Elegir lugar y fecha',1,5,[2],'Organizador',500],['Contratar proveedores',1,7,[3],'Organizador, Asistente',1500],['Todo confirmado',1,0,[4]],
+    ['Difusión',0,0],['Diseñar invitaciones',1,4,[3],'Diseñador'],['Enviar invitaciones y confirmar',1,10,[7],'Asistente'],
+    ['Logística',0,0],['Montaje',1,2,[5,8],'Producción, Asistente',800],['Ensayo general',1,1,[10],'Organizador'],
+    ['Evento',0,0],['Día del evento',1,1,[11],'Organizador, Producción, Asistente',2000],['Evento realizado',1,0,[13]],['Cierre y evaluación',1,3,[13],'Organizador']
+  ],{Organizador:20,Asistente:10,Diseñador:18,Producción:16})
+};
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-tpl]'); if(b&&TEMPLATES[b.dataset.tpl]) createProject(TEMPLATES[b.dataset.tpl](),true); });
+
+/* ---------- Recursos, costos, curva S y resumen ---------- */
+const rc=$('rcdlg'); let rcTab='resumen', rcMetric='cost';
+const leafs=()=>S.tasks.map((t,i)=>({t,i,r:R[t.id]})).filter(x=>!x.r.summary);
+function resUsage(){
+  const m={}; (Object.keys(S.cal.rates||{})).forEach(n=>m[n]={n,tasks:0,hrs:0,cost:0});
+  const hpd=S.cal.hpd||8;
+  leafs().forEach(({t,r})=>resList(t.res).forEach(n=>{ const o=m[n]||(m[n]={n,tasks:0,hrs:0,cost:0}); o.tasks++; o.hrs+=t.dur*hpd; o.cost+=((S.cal.rates||{})[n]||0)*t.dur*hpd; }));
+  return Object.values(m).sort((a,b)=>b.cost-a.cost||b.hrs-a.hrs||a.n.localeCompare(b.n,'es'));
+}
+function openRc(tab){ compute(); rcTab=tab||rcTab; renderRc(); if(!rc.open) rc.showModal(); }
+$('bRes').onclick=()=>openRc('recursos'); $('bCost').onclick=()=>openRc('costos'); $('bSum').onclick=()=>openRc('resumen');
+$('rcClose').onclick=()=>rc.close();
+$('rcTabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ rcTab=b.dataset.t; renderRc(); } });
+function barCell(v,max){ return `<span class="mbar"><i style="width:${max?Math.round(100*v/max):0}%"></i></span>`; }
+function renderRc(){
+  compute();
+  $('rcTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===rcTab));
+  const B=$('rcBody'), L=leafs(), C=S.cal;
+  let H=0,Ct=0,E=0,done=0,doing=0,todo=0,late=0; L.forEach(({r,i})=>{ H+=r.hrs; Ct+=r.cost; E+=r.earned; const st=statusOf(i); if(r.pct>=100) done++; else if(r.pct>0) doing++; else todo++; if(st.late) late++; });
+  if(rcTab==='resumen'){
+    const M=S._meta, has=M.pstart!==Infinity, w=L.reduce((a,x)=>a+x.t.dur,0), pw=L.reduce((a,x)=>a+x.t.dur*x.r.pct,0), pct=w?Math.round(pw/w):0;
+    const kp=(b,l,c)=>`<div class="kpi ${c||''}"><b>${b}</b><span>${l}</span></div>`;
+    const lateL=L.filter(x=>statusOf(x.i).late).slice(0,6), mil=L.filter(x=>x.t.dur===0&&x.r.pct<100).sort((a,b)=>a.r.s-b.r.s).slice(0,5);
+    const us=resUsage().filter(u=>u.tasks), mx=Math.max(1,...us.map(u=>u.hrs));
+    B.innerHTML=`<div class="kpis">${kp(pct+'%','Avance')}${kp(has?fmt(dayOf(Math.max(M.pend-1,M.pstart))):'—','Fin previsto')}${kp(L.length,'Tareas')}${kp(late,'Atrasadas',late?'bad':'')}${kp(M.critCount,'Críticas')}${Ct>0?kp(money(Ct),'Costo total'):''}${H>0?kp(nf(H)+' h','Horas-hombre'):''}</div>
+      <div class="two"><div><h4>Estado de las tareas</h4><div class="stk"><i style="flex:${done};background:var(--accent)"></i><i style="flex:${doing};background:#f5b82e"></i><i style="flex:${todo};background:var(--line)"></i></div><p class="mu">${done} completadas · ${doing} en curso · ${todo} pendientes</p>
+      <h4>Atrasadas</h4>${lateL.length?'<ul class="ls">'+lateL.map(x=>`<li><b>${x.i+1}.</b> ${esc(x.t.name)} <span class="mu">${fmtIso(x.r.finIso)}</span></li>`).join('')+'</ul>':'<p class="mu">Ninguna. ¡Todo al día!</p>'}
+      <h4>Próximos hitos</h4>${mil.length?'<ul class="ls">'+mil.map(x=>`<li>◆ ${esc(x.t.name)} <span class="mu">${fmtIso(x.r.startIso)}</span></li>`).join('')+'</ul>':'<p class="mu">No hay hitos pendientes.</p>'}</div>
+      <div><h4>Carga por responsable</h4>${us.length?'<table class="tb"><tr><th>Responsable</th><th>Tareas</th><th>Horas</th><th></th></tr>'+us.map(u=>`<tr><td>${esc(u.n)}</td><td>${u.tasks}</td><td>${nf(u.hrs)}</td><td>${barCell(u.hrs,mx)}</td></tr>`).join('')+'</table>':'<p class="mu">Asigna responsables a las tareas para ver su carga. Puedes poner varios separados por coma.</p>'}</div></div>`;
+  } else if(rcTab==='recursos'){
+    const us=resUsage();
+    B.innerHTML=`<p class="mu">La tarifa es por hora. El costo de cada tarea es la tarifa × horas por día × días de la tarea, por cada persona asignada. En la columna <b>Responsable</b> puedes escribir varios nombres separados por coma.</p>
+      <div class="rcset"><label>Moneda<input id="rcCur" value="${esc(C.cur)}" maxlength="4"></label><label>Horas por día<input id="rcHpd" type="number" min="1" max="24" value="${C.hpd}"></label></div>
+      <table class="tb"><tr><th>Recurso</th><th>Tarifa por hora</th><th>Tareas</th><th>Horas</th><th>Costo</th><th></th></tr>
+      ${us.map(u=>`<tr><td>${esc(u.n)}</td><td><input class="rcRate" data-n="${esc(u.n)}" type="number" min="0" step="any" value="${(C.rates||{})[u.n]!==undefined?(C.rates||{})[u.n]:''}" placeholder="0"></td><td>${u.tasks}</td><td>${nf(u.hrs)}</td><td>${money(u.cost)}</td><td>${(C.rates||{})[u.n]!==undefined&&!u.tasks?`<button class="btn rcDel" data-n="${esc(u.n)}">Quitar</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6" class="mu">Todavía no hay recursos. Agrega uno abajo o escribe responsables en la tabla.</td></tr>'}</table>
+      <div class="rcadd"><input id="rcNewN" placeholder="Nombre del recurso (ej. Maestro)"><input id="rcNewR" type="number" min="0" step="any" placeholder="Tarifa por hora"><button class="btn primary" id="rcAdd">Agregar</button></div>`;
+    $('rcCur').onchange=e=>mutate(()=>{ S.cal.cur=e.target.value.trim().slice(0,4)||'$'; },false);
+    $('rcHpd').onchange=e=>{ mutate(()=>{ S.cal.hpd=Math.max(1,Math.min(24,Number(e.target.value)||8)); },false); renderRc(); };
+    B.querySelectorAll('.rcRate').forEach(el=>el.onchange=()=>{ mutate(()=>{ S.cal.rates=Object.assign({},S.cal.rates); const v=Number(el.value); if(el.value===''||!isFinite(v)) delete S.cal.rates[el.dataset.n]; else S.cal.rates[el.dataset.n]=Math.max(0,v); },false); renderRc(); });
+    B.querySelectorAll('.rcDel').forEach(el=>el.onclick=()=>{ mutate(()=>{ S.cal.rates=Object.assign({},S.cal.rates); delete S.cal.rates[el.dataset.n]; },false); renderRc(); });
+    $('rcAdd').onclick=()=>{ const n=$('rcNewN').value.trim(), v=Number($('rcNewR').value)||0; if(!n) return; mutate(()=>{ S.cal.rates=Object.assign({},S.cal.rates,{[n]:Math.max(0,v)}); },false); renderRc(); };
+  } else if(rcTab==='costos'){
+    const mx=Math.max(1,...S.tasks.map(t=>R[t.id].cost));
+    B.innerHTML=(Ct>0||H>0?'':'<p class="mu">Aún no hay costos. Pon tarifas en la pestaña <b>Recursos</b> y asigna responsables a las tareas, o escribe un <b>Costo fijo</b> en la tabla.</p>')+
+      `<div class="kpis">${'<div class="kpi"><b>'+money(Ct)+'</b><span>Costo total</span></div>'}<div class="kpi"><b>${money(E)}</b><span>Costo según avance</span></div><div class="kpi"><b>${money(Ct-E)}</b><span>Por ejecutar</span></div><div class="kpi"><b>${nf(H)} h</b><span>Horas-hombre</span></div></div>
+      <table class="tb"><tr><th>Tarea</th><th>Horas</th><th>Costo</th><th>Según avance</th><th></th></tr>
+      ${S.tasks.map(t=>{ const r=R[t.id]; return `<tr class="${r.summary?'sm':''}"><td style="padding-left:${8+t.level*14}px">${esc(t.name)}</td><td>${r.hrs?nf(r.hrs):''}</td><td>${r.cost?money(r.cost):''}</td><td>${r.cost?money(r.earned):''}</td><td>${r.summary?'':barCell(r.cost,mx)}</td></tr>`; }).join('')}</table>
+      <div class="rcrow"><button class="btn" id="rcCsv">Descargar costos (.csv)</button></div>`;
+    $('rcCsv').onclick=()=>{ const q=v=>'"'+String(v).replace(/"/g,'""')+'"'; const rows=[['Tarea','Horas-hombre','Costo','Costo según avance']].concat(S.tasks.map(t=>{ const r=R[t.id]; return [t.name,Math.round(r.hrs*10)/10,Math.round(r.cost),Math.round(r.earned)]; })); download(safeName()+'-costos.csv','﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')); };
+  } else {
+    const useCost=Ct>0; if(!useCost&&H===0) rcMetric='cost';
+    const wOf=x=>useCost?x.r.cost:x.r.hrs, tot=L.reduce((a,x)=>a+wOf(x),0);
+    if(!tot){ B.innerHTML='<p class="mu">La curva S muestra cómo se acumula el costo (o las horas) a lo largo del tiempo. Aún no hay costos ni horas: agrega tarifas y responsables, o costos fijos.</p>'; return; }
+    const M=S._meta, d0=dayOf(M.pstart), d1=dayOf(Math.max(M.pend-1,M.pstart)), span=Math.max(7,d1-d0+1), step=Math.max(1,Math.ceil(span/60));
+    const per=new Float64Array(span+1);
+    L.forEach(x=>{ const w=wOf(x); if(!w) return; const a=dayOf(x.r.s)-d0, nd=Math.max(1,x.r.e-x.r.s); if(x.t.dur===0){ per[Math.max(0,Math.min(span,a))]+=w; return; } for(let k=x.r.s;k<x.r.e;k++){ const dd=dayOf(k)-d0; per[Math.max(0,Math.min(span,dd))]+=w/nd; } });
+    const pts=[]; let acc=0; for(let d=0;d<=span;d++){ acc+=per[d]; if(d%step===0||d===span) pts.push([d,acc/tot]); }
+    const Wd=760,Ht=300,pl=46,pr=14,pt=14,pb=34, X=d=>pl+(Wd-pl-pr)*d/span, Y=v=>pt+(Ht-pt-pb)*(1-v);
+    const path=pts.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+    const tdx=todayNum-d0, earned=L.reduce((a,x)=>a+(useCost?x.r.earned:x.r.hrs*x.r.pct/100),0)/tot;
+    let grid=''; for(let k=0;k<=4;k++){ const v=k/4; grid+=`<line x1="${pl}" x2="${Wd-pr}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${Math.round(v*100)}%</text>`; }
+    let xl=''; for(let k=0;k<=5;k++){ const d=Math.round(span*k/5); xl+=`<text x="${X(d)}" y="${Ht-10}" text-anchor="middle">${fmt(d0+d)}</text>`; }
+    const todayEl=(tdx>=0&&tdx<=span)?`<line x1="${X(tdx)}" x2="${X(tdx)}" y1="${pt}" y2="${Ht-pb}" class="td"/><text x="${X(tdx)}" y="${pt+10}" text-anchor="middle" class="tdl">Hoy</text>`:'';
+    const ex=Math.max(0,Math.min(span,tdx));
+    B.innerHTML=`<p class="mu">Curva S del ${useCost?'costo ('+money(tot)+')':'trabajo ('+nf(tot)+' h)'} acumulado según el plan. El punto naranja es el avance real de hoy.</p>
+      <svg class="scurve" viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="Curva S">${grid}${xl}${todayEl}<path d="${path}" class="pl"/><circle cx="${X(ex)}" cy="${Y(earned)}" r="6" class="ea"/></svg>
+      <p class="mu">Avance real: <b>${Math.round(earned*100)}%</b> · Plan a hoy: <b>${Math.round(100*(pts.filter(p=>p[0]<=Math.max(0,tdx)).slice(-1)[0]||[0,0])[1])}%</b></p>`;
+  }
+}
 
 /* ---------- Menús desplegables ---------- */
 const menus=['menu','colMenu','blMenu'].map($);
@@ -1320,8 +1585,8 @@ const safeName=()=>((S.name||'proyecto').replace(/[^\p{L}\p{N}\-_ ]+/gu,'').trim
 function csvOf(){
   compute();
   const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
-  const rows=[['Nº','Nombre','Nivel','Duración (días)','Inicio','Fin','Predecesoras','% completado','Recurso','Holgura (días)','Prioridad','Fecha límite','Línea base inicio','Línea base fin','Desvío (días)','Notas']];
-  S.tasks.forEach((t,i)=>{ const r=R[t.id]; rows.push([i+1,t.name,t.level+1,r.summary?r.e-r.s:t.dur,r.startIso,r.finIso,predText(t),r.pct,t.res,r.summary?'':r.slack,PRIO[t.prio]||'',t.dl,t.bs,t.bf,r.dv===null?'':r.dv,t.notes]); });
+  const rows=[['Nº','Nombre','Nivel','Duración (días)','Inicio','Fin','Predecesoras','% completado','Recurso','Holgura (días)','Prioridad','Fecha límite','Línea base inicio','Línea base fin','Desvío (días)','Notas','Horas-hombre','Costo','Costo fijo']];
+  S.tasks.forEach((t,i)=>{ const r=R[t.id]; rows.push([i+1,t.name,t.level+1,r.summary?r.e-r.s:t.dur,r.startIso,r.finIso,predText(t),r.pct,t.res,r.summary?'':r.slack,PRIO[t.prio]||'',t.dl,t.bs,t.bf,r.dv===null?'':r.dv,t.notes,r.hrs||'',r.cost||'',t.fix||'']); });
   return '﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n');
 }
 function xmlOf(){
@@ -1687,6 +1952,21 @@ $('lEnter').onclick=()=>ACC?openAcct():openAcct('login');
 $('lJoin').onclick=$('lJoin2').onclick=()=>ACC?toProjects():openAcct('register');
 $('lSample').onclick=()=>createProject(sample());
 updateLanding();
+
+/* ---------- Botón "atrás" del navegador ---------- */
+let navPop=false;
+const _open=openProject, _home=goHome;
+openProject=function(id){ _open(id); if(!navPop){ const st=history.state; if(!st||st.v==='land') history.pushState({v:'home'},''); history.pushState({v:'proj',id},''); } };
+goHome=function(){ _home(); if(!navPop){ const st=history.state; if(!st||st.v!=='home') history.pushState({v:'home'},''); } };
+window.addEventListener('popstate',e=>{
+  const st=e.state||{v:'land'}; navPop=true;
+  try{
+    if(st.v==='proj'&&DB.projects[st.id]){ _open(st.id); }
+    else if(st.v==='home'){ window.landDone=true; _home(); }
+    else { window.landDone=false; _home(); updateLanding(); }
+  } finally { navPop=false; }
+});
+history.replaceState({v:'land'},'');
 
 document.body.classList.add('home-mode'); renderHome();
 window.__trazo={S:()=>S,R:()=>R,V,prepPrint};
